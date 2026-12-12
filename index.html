@@ -57,7 +57,7 @@
  interpolate-size:allow-keywords}
 *{box-sizing:border-box;min-width:0}
 ::selection{background:var(--creame);color:var(--ink)}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.65 var(--sans);letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-optical-sizing:auto}
 img,svg{max-width:100%;display:block}
 h1,h2,h3{font-family:var(--sans);font-weight:700;margin:0 0 .34em;text-wrap:balance}
@@ -205,11 +205,11 @@ header .btn{flex:none;min-height:46px;padding:0 24px}
 .blob:nth-child(2n){animation-duration:30s;animation-delay:-9s}
 @keyframes drift{to{transform:translate3d(6%,-8%,0) scale(1.08)}}
 /* clouds like the poster sky: stacked white circles, drifting slowly (linear, constant motion) */
-.cloud{position:absolute;width:var(--w);aspect-ratio:2.6;animation:float-x 70s linear infinite alternate;opacity:.95}
+.cloud{position:absolute;left:var(--x);width:var(--w);aspect-ratio:2.6;animation:float-x 70s linear infinite alternate;opacity:.95}
 .cloud::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 26% 66%,#fff 0 19%,transparent 21%),radial-gradient(circle at 46% 44%,#fff 0 26%,transparent 28%),radial-gradient(circle at 68% 58%,#fff 0 22%,transparent 24%),radial-gradient(ellipse 46% 26% at 50% 78%,#fff 0 99%,transparent 100%);filter:drop-shadow(0 14px 18px rgb(31 58 99/.08))}
 .cloud:nth-child(2n){animation-duration:90s;animation-delay:-30s}
 @keyframes float-x{to{transform:translateX(12vw)}}
-.fl{position:absolute}
+.fl{position:absolute;left:var(--x);width:var(--s);margin-left:calc(var(--s) / -2)}
 .fl svg{width:100%;height:auto;animation:bob 6s ease-in-out infinite alternate;filter:drop-shadow(0 14px 12px rgb(31 58 99/.16))}
 .fl:nth-child(3n) svg{animation-duration:7.5s;animation-delay:-2s}
 .fl:nth-child(3n+1) svg{animation-duration:5.2s;animation-delay:-3.4s}
@@ -450,6 +450,89 @@ footer .logo{margin-bottom:12px}
  @starting-style{.toast{transform:none}}
  .btn:active,.seg label:active span,.link:active{transform:none}
  @media(hover:hover){.lift:hover,.cake:hover .ph img{transform:scale(1.02)}}
+}
+
+/* ================= responsive: tablets and phones =================
+   One grid (--edge), one nav bar that never changes width, centred headings on phones,
+   body copy and controls kept left-aligned for reading. */
+@media(max-width:940px){
+ /* the island becomes a stable full-width bar on the page grid: logo | section | actions */
+ #island{width:100%;justify-content:space-between}
+ .isl-mid{flex:1 1 auto;width:auto!important}
+ .isl-mid>.now{left:0;right:0;width:auto;justify-content:center;padding:0 8px}
+ #now-t{overflow:hidden;text-overflow:ellipsis}
+ /* the menu sheet hangs from the menu button, aligned to the bar's right edge */
+ .sheet{left:auto;right:var(--edge);margin:0;width:min(340px,calc(100% - 2 * var(--gut)));transform-origin:calc(100% - 28px) -12px}
+}
+@media(max-width:900px){
+ /* builder: heading first, then the live preview, then the controls */
+ .builder .wrap{row-gap:0}
+ .builder .wrap>.rv:first-child{display:contents}
+ .builder .wrap>.rv:first-child>:is(.eyebrow,h2,.lead){order:-2}
+ .builder .eyebrow{justify-self:start}
+ .pv{order:-1;width:100%;max-width:600px;justify-self:center;margin:6px 0 36px}
+ .craft-head{row-gap:6px}
+}
+@media(max-width:760px){
+ /* header sits on the same 16-20px gutter as the content */
+ header{top:10px}
+ .island{gap:10px;padding:6px}
+ .sheet{top:70px;left:var(--edge);width:auto}
+ html{scroll-padding-top:80px}
+
+ /* hero: centred, and every caption starts on the same line as the opening headline */
+ .veil{background:linear-gradient(0deg,rgb(255 255 255/.94) 0,rgb(255 255 255/.8) 30%,rgb(255 255 255/.62) 55%,rgb(255 255 255/.34) 78%,rgb(255 255 255/.12) 100%)}
+ #intro{top:0;bottom:0;margin-block:auto;height:fit-content}
+ .cap{top:var(--cap-top,30vh);bottom:auto}
+ #outro{top:calc(var(--cap-top,30vh) - 22px);bottom:auto}
+ #outro .eyebrow{margin-bottom:16px}
+
+ /* section headings: eyebrow, title and lead centred as one block */
+ .head{flex-direction:column;align-items:stretch;margin-bottom:32px}
+ .steps{margin-top:36px}
+ .contact{margin-top:24px}
+
+ /* the art of baking: centred picker and title under the turntable */
+
+ /* decorations step aside: smaller, pushed to the screen edges so they never sit on text */
+ .fl{--s2:calc(var(--s) * .6);width:var(--s2);margin-left:calc(var(--s2) / -2)}
+ .fl[data-e=l]{left:1%}.fl[data-e=r]{left:99%}
+ .cloud{width:calc(var(--w) * .6)}
+ .cloud[data-e=l]{left:calc(var(--w) * -.3)}.cloud[data-e=r]{left:auto;right:calc(var(--w) * -.3)}
+ .ribbon{margin-inline:-6vw}
+
+ /* footer: brand and legal centred, link columns stay as a tidy two-up grid */
+}
+@media(max-width:480px){
+ /* hero and outro actions: two equal, full-width pills */
+ #intro .ctas,#outro .ctas{flex-direction:column;align-items:stretch}
+ #intro .ctas .btn,#outro .ctas .btn{width:100%}
+ #intro .ctas{margin-top:22px}
+ .eyebrow{margin-bottom:16px}
+ .chips{width:100%}
+ .chips .row{justify-content:center}
+ .total>div{width:100%}
+ .total .btn{width:100%}
+ details{padding:0 18px}
+ summary{font-size:1.0625rem;min-height:64px}
+}
+@media(max-width:360px){
+ :root{--fs-1:2rem;--fs-2:1.75rem;--fs-cap:1.5rem}
+ .chip{padding:0 11px}
+ .island{gap:6px}.isl-mid>.now{gap:7px;padding:0 4px;font-size:.875rem}.now svg{width:18px;height:18px}
+ .btn{padding:0 20px}
+}
+/* phones on their side: the hero has ~390px of height, so the intro tightens to fit under the bar */
+@media(max-height:520px) and (orientation:landscape){
+ .stage .cap h1{font-size:clamp(1.75rem,1rem + 3vh,2.25rem)}
+ .stage .cap h2{font-size:1.5rem}
+ #intro .lead{display:none}
+ #intro .ctas{margin-top:14px}
+ #intro .btn,#outro .btn{min-height:44px}
+ .stage .eyebrow{margin-bottom:10px}
+ #outro{padding:20px 24px}
+ #outro p{display:none}
+ .hint,.rail{display:none}
 }
 
 /* ---------- cake cursor (pointer devices only; added by script, so touch and no-JS keep the native cursor) ---------- */
@@ -802,10 +885,10 @@ const flo=[];
 document.querySelectorAll('[data-decor]').forEach(sec=>{
  const d=document.createElement('div');d.className='decor';d.setAttribute('aria-hidden','true');
  d.innerHTML=decor[sec.dataset.decor].map(([k,x,y,s,sp,c])=>k==='cloud'
-  ?`<i class="cloud" style="left:${x}%;top:${y}%;--w:${s}px"></i>`
+  ?`<i class="cloud" data-e="${x<50?'l':'r'}" style="--x:${x}%;top:${y}%;--w:${s}px"></i>`
   :k==='blob'
   ?`<i class="blob" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;margin:-${s/2}px 0 0 -${s/2}px;--c:${c}"></i>`
-  :`<i class="fl" data-sp="${sp}" style="left:${x}%;top:${y}%;width:${s}px;margin-left:-${s/2}px;${c?`color:${c}`:''}"><svg viewBox="0 0 64 64"><use href="#d-${k}"/></svg></i>`).join('');
+  :`<i class="fl" data-sp="${sp}" data-e="${x<50?'l':'r'}" style="--x:${x}%;top:${y}%;--s:${s}px;${c?`color:${c}`:''}"><svg viewBox="0 0 64 64"><use href="#d-${k}"/></svg></i>`).join('');
  sec.prepend(d);
  d.querySelectorAll('.fl').forEach(el=>flo.push({el,sec,sp:+el.dataset.sp,top:0,h:0,on:false}));
 });
