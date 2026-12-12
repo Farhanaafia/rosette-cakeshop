@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosette cake studio</title>
+<link rel="icon" type="image/png" href="img/logo-64.png">
+<meta name="claude:search" content="Landing page for a made-to-order cake bakery and cake making studio, set in a soft pastel 3D animated kitchen. White-based design in vanilla satin and blue creame, with drifting clouds and hand-drawn doodles. A cinematic scroll-driven hero scrubs through a cake being made frame by frame: milk and flour, eggs, whisking, baking in a pastel blue oven, pink frosting and fresh berries. Visitors browse signature cakes, design a custom cake with a live illustrated preview and animated price, explore the ingredients and steps behind each cake on a spinning turntable, book baking classes and send an order request. Floating blueberries, soft-serve swirls, sprinkles and macarons.">
+<meta name="description" content="Made-to-order cakes baked from scratch. Watch one come together, design your own, choose a signature flavour or join a cake making class.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="frames/f001.jpg" imagesrcset="frames/f001.jpg 1280w, frames/hd/f001.jpg 1920w" imagesizes="100vw">
+<style>
+/* ============================================================
+   Rosette — white, vanilla satin & blue creame
+   Light only. Palette from the reference swatches:
+   Vanilla Satin #FFDDA5 · Blue Creame #BBDFFF · white base
+   ============================================================ */
+:root{color-scheme:light;
+ --white:#ffffff;
+ --bg:#ffffff;
+ --paper:#ffffff;
+ --ink:#1f3a63;          /* deep blueberry: all text */
+ --muted:#5c7192;
+ --line:#e3edf8;         /* hairlines */
+ --blue:#2f6db5;         /* the only saturated colour: actions + accents (5.3:1 on white) */
+ --blue-deep:#245a99;
+ --creame:#bbdfff;       /* Blue Creame */
+ --creame-2:#e7f3ff;
+ --creame-3:#f4f9ff;
+ --vanilla:#ffdda5;      /* Vanilla Satin */
+ --vanilla-2:#fff1d9;
+ --vanilla-3:#fff9ef;
+ --apricot:#f2b25f;      /* waffle-cone warmth: doodles and tiny details only, never text */
+ --sky:linear-gradient(180deg,#eef7ff 0%,#d3e9ff 100%);
+ /* hairline + highlight + long soft drop. Static, never animated. */
+ --soft:0 0 0 1px rgb(47 109 181/.07),inset 0 1.5px 0 #fff,0 26px 50px -28px rgb(31 58 99/.32);
+ /* type: Bickham Script Pro for decorative headings and the wordmark only · DM Sans for body, headings and UI */
+ /* Bickham Script Pro is a licensed Adobe font: used when installed or served via an Adobe Fonts kit,
+    otherwise Pinyon Script, the closest open copperplate script, stands in with the same character. */
+ --script:"Bickham Script Pro","Bickham Script Pro 3","Bickham Script",'Pinyon Script',cursive;
+ --sans:'DM Sans',ui-sans-serif,system-ui,sans-serif;
+ --display:var(--sans);
+ /* fluid scale, ~1.25 ratio on small screens opening to ~1.4 on large */
+ --gut:max(5vw,16px);--mw:1220px;--edge:max(var(--gut),calc((100% - var(--mw)) / 2)); /* content edge: the same line as .band + .wrap */
+ --fs-1:clamp(2.25rem,1.5rem + 2.4vw,3.5rem);    /* 36 → 56  page h1 */
+ --fs-2:clamp(1.875rem,1.25rem + 1.9vw,3rem);  /* 30 → 48  section */
+ --fs-cap:clamp(1.625rem,1rem + 2vw,2.625rem);  /* 26 → 42  film captions */
+ --fs-3:clamp(1.25rem,1.12rem + .45vw,1.5rem);    /* 20 → 24   card titles */
+ --fs-lead:clamp(1.0625rem,1rem + .25vw,1.1875rem); /* 17 → 19 */
+ --fs-body:1.0625rem;  /* 17 */
+ --fs-sm:.9375rem;     /* 15 */
+ --fs-xs:.75rem;       /* 12 labels */
+ --ease-out:cubic-bezier(0.23,1,0.32,1);
+ --ease-in-out:cubic-bezier(0.77,0,0.175,1);
+ interpolate-size:allow-keywords}
+*{box-sizing:border-box;min-width:0}
+::selection{background:var(--creame);color:var(--ink)}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs-body)/1.65 var(--sans);letter-spacing:-.005em;overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-optical-sizing:auto}
+img,svg{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--sans);font-weight:700;margin:0 0 .34em;text-wrap:balance}
+h1{font-size:var(--fs-1);line-height:1.06;letter-spacing:-.025em;font-weight:700}
+h2{font-size:var(--fs-2);line-height:1.1;letter-spacing:-.02em;font-weight:650}
+h3{font-size:var(--fs-3);line-height:1.25;letter-spacing:-.015em;font-weight:600}
+/* decorative words: the script is only ever set large and short. Its small x-height needs ~1.45x the
+   sans size to read at the same weight; generous side padding keeps the swashes from being clipped. */
+h1 em,h2 em{display:inline-block;font-family:var(--script);font-style:normal;font-weight:400;-webkit-text-stroke:.022em currentColor;paint-order:stroke fill;font-size:1.22em;line-height:1.08;letter-spacing:0;color:var(--blue);padding:0 .14em 0 .02em;vertical-align:baseline}
+/* the script's swashes need clear air below the heading */
+h1:has(em),h2:has(em){margin-bottom:.5em}
+.logo,.track span,.giant{-webkit-text-stroke:.022em currentColor;paint-order:stroke fill}
+/* hand-drawn vanilla underline, drawn in once when its heading is revealed */
+p{margin:0 0 1em;max-width:62ch;text-wrap:pretty}
+a{color:inherit}
+a,button,label,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.band{position:relative;isolation:isolate;padding-block:clamp(64px,8.5vw,136px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{position:relative;z-index:1;max-width:1220px;margin-inline:auto}
+.lead{font-size:var(--fs-lead);line-height:1.55;letter-spacing:-.01em;color:var(--muted);max-width:52ch}
+.sub{color:var(--muted)}
+/* section label, styled like the swatch cards: a soft pill with a tiny vanilla dot */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:var(--fs-xs);line-height:1;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);background:var(--creame-2);border-radius:999px;padding:8px 14px 8px 10px;margin-bottom:22px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--vanilla);box-shadow:0 0 0 2px #fff,0 0 0 3px rgb(242 178 95/.5)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* ---------- buttons: transform for press, colour for hover (real pointers only) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:700 1rem/1 var(--sans);letter-spacing:-.005em;text-decoration:none;cursor:pointer;box-shadow:inset 0 1.5px 0 rgb(255 255 255/.25),inset 0 -2px 0 rgb(0 0 0/.1),0 14px 26px -12px rgb(47 109 181/.7);transition:transform 160ms var(--ease-out),background-color 200ms ease}
+.btn:active{transform:scale(.97)}
+.btn.soft{background:#fff;color:var(--ink);box-shadow:var(--soft)}
+.btn.vanilla{background:var(--vanilla);color:var(--ink);box-shadow:inset 0 1.5px 0 rgb(255 255 255/.6),0 14px 26px -14px rgb(242 178 95/.9)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px rgb(31 58 99/.22)}
+@media(hover:hover) and (pointer:fine){
+ .btn:hover{background:var(--blue-deep)}
+ .btn.soft:hover{background:var(--creame-3)}
+ .btn.vanilla:hover{background:#ffd48c}
+ .btn.ghost:hover{background:rgb(31 58 99/.05)}
+ .lift:hover{transform:translateY(-8px)}
+ .lift:hover::after{opacity:1}
+ .chip:hover{background:var(--creame-3)}
+}
+
+/* ---------- header: one island. At the top it shows every link; once you scroll it draws in to the
+   section you're reading, with a ring for how far down the page you are, and opens again on hover or focus. ---------- */
+header{position:fixed;z-index:30;top:12px;left:0;right:0;display:flex;justify-content:center;padding-inline:var(--edge);pointer-events:none}
+.glass{background:rgb(255 255 255/.78);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:inset 0 0 0 1px rgb(255 255 255/.7),0 0 0 1px rgb(31 58 99/.06),0 14px 34px -18px rgb(31 58 99/.38)}
+.island{pointer-events:auto;display:flex;align-items:center;gap:14px;padding:7px 7px 7px 16px;border-radius:999px;min-width:0;max-width:100%}
+.logo{display:flex;align-items:center;gap:8px;font:400 2rem/1 var(--script);text-decoration:none;letter-spacing:0}
+header .logo{flex:none;padding:0 6px 0 0;border-radius:999px;transition:transform 160ms var(--ease-out)}
+header .logo:active{transform:scale(.97)}
+.logo img{width:44px;height:44px;object-fit:contain;filter:drop-shadow(0 4px 6px rgb(31 58 99/.16))}
+.logo span{padding-top:4px}
+.isl-mid{position:relative;flex:none;height:44px;width:0;overflow:hidden;transition:width 460ms cubic-bezier(.32,.72,0,1)}
+.isl-mid>*{position:absolute;left:0;top:0;bottom:0;width:max-content;transition:opacity 200ms ease,transform 300ms var(--ease-out)}
+.nav{display:flex;align-items:center}
+.nav a{position:relative;z-index:1;text-decoration:none;padding:12px 18px;border-radius:999px;font-weight:600;font-size:var(--fs-sm);letter-spacing:-.005em;color:var(--ink);transition:color 150ms ease}
+.nav a[aria-current=true]{color:var(--blue)}
+/* one highlight, clipped to the current link: clip-path moves on the compositor, so it glides without re-layout */
+.nav .hl{position:absolute;inset:0;border-radius:999px;background:rgb(187 223 255/.6);box-shadow:inset 0 0 0 1px rgb(47 109 181/.08);clip-path:inset(0 100% 0 0 round 999px);opacity:0;transition:clip-path 260ms var(--ease-out),opacity 160ms ease}
+.nav .hl.on{opacity:1}
+.nav .hl.snap{transition:opacity 160ms ease}
+.now{display:flex;align-items:center;gap:10px;padding:0 18px;font-weight:600;font-size:var(--fs-sm);color:var(--ink);white-space:nowrap}
+.now svg{width:22px;height:22px;transform:rotate(-90deg);flex:none}
+.now circle{fill:none;stroke-width:3}
+#now-t{display:inline-block}
+header:not(.open) .nav{opacity:0;transform:scale(.97)}
+header:not(.open) .nav a{pointer-events:none}
+header.open .now{opacity:0;transform:scale(.97);pointer-events:none}
+header .btn{flex:none;min-height:46px;padding:0 24px}
+.menu-btn{display:none;flex:none;width:44px;height:44px;border-radius:50%;border:0;padding:0;place-items:center;cursor:pointer;color:var(--ink);background:var(--creame-2);transition:transform 160ms var(--ease-out)}
+.menu-btn:active{transform:scale(.94)}
+.menu-btn i{grid-area:1/1;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform 220ms var(--ease-out)}
+.menu-btn i:first-child{transform:translateY(-4px)}.menu-btn i:last-child{transform:translateY(4px)}
+.menu-btn[aria-expanded=true] i:first-child{transform:rotate(45deg)}.menu-btn[aria-expanded=true] i:last-child{transform:rotate(-45deg)}
+/* phone menu: a sheet that grows down out of the island */
+.sheet{position:fixed;z-index:31;top:74px;left:0;right:0;margin-inline:auto;width:min(340px,calc(100% - 2 * var(--gut)));border-radius:26px;padding:8px;display:grid;transform-origin:50% -12px;opacity:0;transform:scale(.94) translateY(-6px);visibility:hidden;transition:opacity 150ms ease,transform 150ms var(--ease-out),visibility 0s 150ms}
+.sheet.open{opacity:1;transform:none;visibility:visible;transition:opacity 200ms ease,transform 240ms var(--ease-out),visibility 0s}
+.sheet a{text-decoration:none;font-weight:600;font-size:1.0625rem;padding:14px 16px;border-radius:18px;color:var(--ink)}
+.sheet a:active{background:#fff}
+@media(hover:hover) and (pointer:fine){.sheet a:hover{background:rgb(255 255 255/.8)}}
+@media(max-width:940px){.menu-btn{display:grid}}
+@media(max-width:560px){header .btn,.logo span{display:none}header .logo{padding:0}}
+@media(prefers-reduced-motion:reduce){.isl-mid,.isl-mid>*,.nav .hl,.sheet{transition-property:opacity}}
+
+/* ---------- cinematic hero: 520vh track, sticky canvas scrubbed by scroll ---------- */
+.scrolly{position:relative;height:520vh;background:#d3e6f6}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#film{position:absolute;inset:0;width:100%;height:100%;display:block;background:#cfe0f1 center/cover;background-image:image-set(url(frames/f001.jpg) 1x,url(frames/hd/f001.jpg) 2x)}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgb(255 255 255/.78) 0,rgb(255 255 255/.46) 28%,rgb(255 255 255/.1) 46%,transparent 56%),linear-gradient(0deg,rgb(255 255 255/.5),transparent 14%)}
+.cap{position:absolute;left:var(--edge);top:var(--cap-top,30vh);width:min(680px,calc(100% - 40px));opacity:0;will-change:transform,opacity}
+.cap h2{font-size:var(--fs-cap);margin-bottom:.28em}
+.cap p{font-size:var(--fs-lead);line-height:1.5;color:#3e5579;margin:0;max-width:40ch}
+.cap .num{display:inline-block;font:700 var(--fs-xs)/1 var(--sans);letter-spacing:.14em;color:var(--blue);margin-right:10px;vertical-align:9px}
+#intro{top:0;bottom:0;height:fit-content;margin-block:auto;width:min(680px,calc(100% - 40px));opacity:1}
+#intro h1 .w{display:inline-block;animation:rise 900ms var(--ease-out) both}
+#intro .lead{color:#3e5579;animation:rise 800ms var(--ease-out) 380ms both}
+#intro .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+#intro .btn{animation:rise 800ms var(--ease-out) 520ms both}
+#intro .btn+.btn{animation-delay:590ms}
+#outro{left:calc(var(--edge) - 32px);top:calc(var(--cap-top,30vh) - 32px);width:min(440px,calc(100% - 40px));background:#fff;border-radius:34px;padding:32px;box-shadow:0 0 0 1px rgb(47 109 181/.06),0 36px 70px -30px rgb(31 58 99/.5)}
+#outro .ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#outro .sun{position:absolute;right:-26px;top:-34px;width:84px;color:var(--apricot)}
+.rail{position:absolute;right:var(--edge);top:50%;transform:translateY(-50%);display:grid;gap:14px;justify-items:end}
+.rail button{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px;cursor:pointer;color:var(--ink);font:600 .8125rem var(--sans)}
+.rail button span{opacity:0;transform:translateX(6px);transition:opacity 200ms ease,transform 200ms var(--ease-out)}
+.rail button i{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgb(31 58 99/.3);transition:transform 250ms var(--ease-out),background-color 200ms ease}
+.rail button[aria-current=true] i{background:var(--blue);box-shadow:0 0 0 4px rgb(255 255 255/.8);transform:scale(1.25)}
+.rail button[aria-current=true] span{opacity:1;transform:none}
+@media(hover:hover) and (pointer:fine){.rail button:hover span{opacity:1;transform:none}}
+.meter{position:absolute;left:var(--edge);right:var(--edge);bottom:26px;display:flex;align-items:center;gap:16px;color:var(--ink);font:700 var(--fs-xs) var(--sans);letter-spacing:.14em}
+.meter .bar{flex:1;height:3px;border-radius:3px;background:rgb(31 58 99/.14);overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--blue);border-radius:3px;transform-origin:left;transform:scaleX(0.001)}
+.meter output{font-variant-numeric:tabular-nums;min-width:76px;text-align:right}
+.hint{position:absolute;left:50%;bottom:62px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font-weight:700;font-size:13px;transition:opacity 300ms ease}
+.hint i{width:24px;height:38px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgb(31 58 99/.45);position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:wheel 1.6s var(--ease-in-out) infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(12px);opacity:0}100%{opacity:0}}
+.loader{position:absolute;top:96px;right:var(--edge);display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px 8px 10px;font-weight:700;font-size:14px;box-shadow:var(--soft);transition:opacity 400ms ease,transform 400ms var(--ease-out)}
+.loader.done{opacity:0;transform:translateY(-8px);pointer-events:none}
+.loader svg{width:22px;height:22px}
+.loader circle{transform-origin:center;transform:rotate(-90deg);transition:stroke-dashoffset 200ms linear}
+@media(max-width:760px){
+ .veil{background:linear-gradient(0deg,rgb(255 255 255/.94) 0,rgb(255 255 255/.62) 40%,transparent 66%)}
+ .cap,#intro,#outro{left:var(--gut);right:var(--gut);width:auto;top:auto;bottom:84px;margin-block:0}
+ #intro{transform:none}
+ #outro{padding:22px}
+ #outro .sun{width:60px;right:-6px;top:-30px}
+ .rail,.hint{display:none}
+ .loader{top:auto;bottom:60px;right:var(--gut)}
+}
+
+/* ---------- doodles: hand-drawn strokes like the reference poster ---------- */
+.doodle{position:absolute;pointer-events:none;overflow:visible}
+.doodle path,.doodle circle{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1100ms var(--ease-out)}
+.doodle path:nth-child(2){transition-delay:120ms}.doodle path:nth-child(3){transition-delay:200ms}.doodle path:nth-child(n+4){transition-delay:260ms}
+.on .doodle path,.on .doodle circle,.doodle.on path,.doodle.on circle{stroke-dashoffset:0}
+.wig{animation:wig 3.2s var(--ease-in-out) infinite alternate}
+@keyframes wig{to{transform:rotate(6deg) translateY(-3px)}}
+
+/* ---------- dividers: white frosting drips ---------- */
+.drip{display:block;width:100%;height:clamp(30px,4.5vw,64px);margin-top:-1px;position:relative;z-index:2}
+
+/* ---------- floating world: clouds, blobs and sweets. Wrapper takes parallax (JS), inner bobs (CSS) ---------- */
+.decor{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle,var(--c) 0,transparent 68%);animation:drift 24s ease-in-out infinite alternate}
+.blob:nth-child(2n){animation-duration:30s;animation-delay:-9s}
+@keyframes drift{to{transform:translate3d(6%,-8%,0) scale(1.08)}}
+/* clouds like the poster sky: stacked white circles, drifting slowly (linear, constant motion) */
+.cloud{position:absolute;width:var(--w);aspect-ratio:2.6;animation:float-x 70s linear infinite alternate;opacity:.95}
+.cloud::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 26% 66%,#fff 0 19%,transparent 21%),radial-gradient(circle at 46% 44%,#fff 0 26%,transparent 28%),radial-gradient(circle at 68% 58%,#fff 0 22%,transparent 24%),radial-gradient(ellipse 46% 26% at 50% 78%,#fff 0 99%,transparent 100%);filter:drop-shadow(0 14px 18px rgb(31 58 99/.08))}
+.cloud:nth-child(2n){animation-duration:90s;animation-delay:-30s}
+@keyframes float-x{to{transform:translateX(12vw)}}
+.fl{position:absolute}
+.fl svg{width:100%;height:auto;animation:bob 6s ease-in-out infinite alternate;filter:drop-shadow(0 14px 12px rgb(31 58 99/.16))}
+.fl:nth-child(3n) svg{animation-duration:7.5s;animation-delay:-2s}
+.fl:nth-child(3n+1) svg{animation-duration:5.2s;animation-delay:-3.4s}
+@keyframes bob{from{transform:translateY(-8px) rotate(-6deg)}to{transform:translateY(10px) rotate(8deg)}}
+
+/* scroll reveals: only once JS runs, so the page reads fine without it */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity 700ms var(--ease-out),transform 900ms var(--ease-out)}
+.js .rv.on{opacity:1;transform:none}
+.js .lift.rv.done{transition:transform 260ms var(--ease-out)}
+
+/* ---------- flavour ribbon: constant motion, so linear ---------- */
+.ribbon{position:relative;z-index:2;background:var(--creame);color:var(--ink);overflow:hidden;padding-block:20px;transform:rotate(-1.2deg);margin:-12px -2vw 0;box-shadow:0 14px 30px -20px rgb(31 58 99/.4)}
+.ribbon.two{background:var(--vanilla);transform:rotate(1.8deg);margin-top:-26px;z-index:1}
+.ribbon.two .track{animation-direction:reverse;animation-duration:60s}
+.track{display:flex;width:max-content;animation:marq 46s linear infinite}
+.track span{display:flex;align-items:center;gap:30px;padding-right:30px;font:400 clamp(2.25rem,1.8rem + 1.6vw,3.25rem)/1.15 var(--script);letter-spacing:0;white-space:nowrap}
+.track svg{width:28px;height:28px;flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ---------- menu ---------- */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+.chips{position:relative;background:#fff;border-radius:999px;padding:6px;box-shadow:var(--soft)}
+.chips .row{display:flex;gap:4px;flex-wrap:wrap}
+.chips .copy{position:absolute;inset:6px;pointer-events:none;clip-path:inset(0 100% 100% 0 round 999px);transition:clip-path 250ms var(--ease-in-out)}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:600 var(--fs-sm)/1 var(--sans);cursor:pointer;transition:background-color 150ms ease}
+.copy .chip{background:var(--ink);color:#fff}
+@media(max-width:520px){.chip{padding:0 13px}.chips{border-radius:28px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px}
+/* hover lift: transform moves, the deeper shadow lives on ::after and only its opacity animates */
+.lift{position:relative;transition:transform 260ms var(--ease-out)}
+.lift::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 40px 64px -28px rgb(31 58 99/.42);opacity:0;transition:opacity 260ms ease;pointer-events:none}
+.cake{background:#fff;border-radius:34px;padding:12px 12px 22px;display:flex;flex-direction:column;box-shadow:var(--soft)}
+.cake .ph{position:relative;margin:0 0 16px;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:var(--creame-2)}
+.cake .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 58%;transform:scale(1.02);transition:transform 600ms var(--ease-out)}
+.cake .ph::after{content:attr(data-sw);position:absolute;right:12px;top:12px;font:700 .6875rem/1 var(--sans);letter-spacing:.16em;color:var(--ink);background:rgb(255 255 255/.9);border-radius:999px;padding:7px 10px}
+@media(hover:hover) and (pointer:fine){.cake:hover .ph img{transform:scale(1.07)}}
+.cake .body{display:flex;flex-direction:column;flex:1;padding-inline:12px}
+.cake h3{margin-bottom:.25em}
+.cake p{font-size:var(--fs-sm);line-height:1.6;color:var(--muted);flex:1}
+.cake .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.price{font:700 1.625rem/1 var(--sans);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.price small{font:500 .875rem var(--sans);letter-spacing:0;color:var(--muted)}
+.diet{position:absolute;left:12px;top:12px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.01em;background:#fff;color:var(--blue);border-radius:999px;padding:4px 11px;box-shadow:0 4px 10px -6px rgb(31 58 99/.4)}
+.link{background:var(--creame-2);border:0;border-radius:999px;color:var(--blue);font:700 var(--fs-sm)/1 var(--sans);cursor:pointer;min-height:44px;padding:0 16px;transition:transform 160ms var(--ease-out),background-color 150ms ease}
+.link:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.link:not(.add):hover{background:var(--creame)}}
+/* the blue plus chip grows from its own centre to fill the button; the plus turns a quarter on the way */
+.add{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:12px;padding:0 6px 0 18px}
+.add::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blue);clip-path:circle(16px at calc(100% - 22px) 50%);transition:clip-path 380ms var(--ease-out)}
+.add span{transition:color 200ms ease}
+.add i{width:32px;height:32px;display:grid;place-items:center;transition:transform 380ms var(--ease-out)}
+.add i::before,.add i::after{content:"";grid-area:1/1;width:12px;height:2px;border-radius:2px;background:#fff}
+.add i::after{transform:rotate(90deg)}
+.add:focus-visible::before{clip-path:circle(150% at calc(100% - 22px) 50%)}
+.add:focus-visible span{color:#fff}
+@media(hover:hover) and (pointer:fine){.add:hover::before{clip-path:circle(150% at calc(100% - 22px) 50%)}.add:hover span{color:#fff}.add:hover i{transform:rotate(90deg)}}
+.note{font-size:13px;color:var(--muted);margin-top:26px}
+
+/* ---------- builder: under a pastel sky ---------- */
+.builder{background:var(--sky)}
+.builder .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:start}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend{font:600 var(--fs-xs)/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0}
+.seg span{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:rgb(255 255 255/.75);box-shadow:inset 0 1px 0 #fff,0 6px 14px -10px rgb(31 58 99/.45);font-size:var(--fs-sm);font-weight:500;cursor:pointer;transition:transform 160ms var(--ease-out),background-color 150ms ease,color 150ms ease}
+.seg label:active span{transform:scale(.97)}
+.seg i{width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:inset 0 -2px 3px rgb(0 0 0/.12),0 0 0 1.5px rgb(31 58 99/.12)}
+.seg small{color:var(--muted)}
+.seg input:checked+span{background:var(--ink);color:#fff}
+.seg input:checked+span small{color:inherit;opacity:.75}
+.seg input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.seg input:not(:checked)+span:hover{background:#fff}}
+.builder input[type=text]{width:100%;min-height:50px;border-radius:16px;border:0;background:#fff;color:var(--ink);font:16px var(--sans);padding:0 16px;margin-top:8px;box-shadow:var(--soft)}
+.pv{position:sticky;top:100px}
+.preview{position:relative;background:#fff;border-radius:38px;padding:clamp(16px,3vw,28px);display:grid;gap:12px;box-shadow:var(--soft)}
+.pv .doodle{color:#8fc2ef;width:46px}
+.pv .d1{left:-40px;top:22%}.pv .d2{right:-38px;top:12%}.pv .d3{right:-30px;bottom:18%}
+.preview .pics{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;align-items:end;background:radial-gradient(circle at 40% 36%,#fff8ea,var(--vanilla-2) 40%,var(--creame-2) 80%);border-radius:28px;transform-style:preserve-3d}
+.stack2{display:grid}.stack2>svg{grid-area:1/1;width:100%;height:auto}
+.stack2>svg:first-child{transform-origin:50% 85%}
+.stack2>.old{pointer-events:none;opacity:0}
+.preview .slice small{display:block;text-align:center;font-size:.6875rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:-6px;padding-bottom:10px}
+.total{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;border-top:1.5px dashed var(--line);padding-top:16px}
+.total b{font:750 clamp(2.5rem,2rem + 2vw,3.5rem)/1 var(--sans);letter-spacing:-.045em}
+number-flow{--number-flow-char-height:1em;font-variant-numeric:tabular-nums}
+.total span{display:block;color:var(--muted);font-size:15px}
+#summary{font-size:15px;color:var(--muted);margin:0}
+@media(max-width:900px){.builder .wrap{grid-template-columns:minmax(0,1fr)}.pv{position:static;order:-1}.pv .doodle{display:none}}
+
+/* ---------- steps, illustrated with stills from the hero film ---------- */
+.steps{list-style:none;padding:0;margin:52px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;counter-reset:s}
+.steps li{background:#fff;border-radius:30px;padding:12px 12px 22px;box-shadow:var(--soft);counter-increment:s}
+.steps li:nth-child(2n){margin-top:40px}
+.steps figure{position:relative;margin:0 0 16px;border-radius:22px;overflow:hidden;aspect-ratio:4/3;background:var(--creame-2)}
+.steps img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1200ms var(--ease-out)}
+.steps .on img{transform:none}
+.steps figure::after{content:"0" counter(s);position:absolute;left:12px;top:12px;display:grid;place-items:center;height:30px;padding:0 11px;border-radius:999px;background:#fff;color:var(--blue);font:700 var(--fs-xs) var(--sans);letter-spacing:.12em;box-shadow:0 6px 14px -8px rgb(31 58 99/.5)}
+.steps em,.steps h3,.steps p{padding-inline:10px}
+.steps em{font-style:normal;font-weight:700;color:var(--blue);font-size:var(--fs-xs);letter-spacing:.12em;text-transform:uppercase}
+.steps h3{margin:8px 0 8px}
+.steps p{font-size:var(--fs-sm);line-height:1.6;color:var(--muted);margin:0}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.steps li:nth-child(2n){margin-top:0}}
+
+/* ---------- the art of baking: a turntable with the cake's ingredients orbiting it, and the craft beside it ---------- */
+.craft{background:linear-gradient(180deg,var(--vanilla-3),var(--vanilla-2))}
+.craft-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.atelier{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.turn{position:relative;width:100%;max-width:560px;aspect-ratio:1;justify-self:center;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.turn.grab{cursor:grabbing}
+.turn .rim{position:absolute;inset:15%;border-radius:50%;background:#fff;padding:12px;box-shadow:0 46px 70px -42px rgb(31 58 99/.55),0 0 0 1px rgb(31 58 99/.05)}
+.turn .rim::before{content:"";position:absolute;inset:-16px;border-radius:50%;border:5px dotted #8fc2ef;opacity:.75;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.disc{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--creame-2)}
+.disc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.disc img.old{opacity:0}
+.turn .nm{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);white-space:nowrap;background:#fff;color:var(--blue);border-radius:999px;padding:4px 22px 6px;font:400 clamp(1.5rem,1.2rem + 1vw,2rem)/1.2 var(--script);-webkit-text-stroke:.022em currentColor;box-shadow:0 12px 26px -14px rgb(31 58 99/.5)}
+.orbit{position:absolute;inset:0;list-style:none;margin:0;padding:0;pointer-events:none}
+.orbit li{position:absolute;left:50%;top:50%;will-change:transform}
+.ing{display:flex;align-items:center;gap:8px;white-space:nowrap;background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px 7px 7px;font-weight:600;font-size:.875rem;box-shadow:0 12px 24px -14px rgb(31 58 99/.5),0 0 0 1px rgb(31 58 99/.05)}
+.ing i{width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:inset 0 -3px 4px rgb(0 0 0/.14),inset 0 2px 2px rgb(255 255 255/.6),0 0 0 1px rgb(31 58 99/.08)}
+.spin-hint{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.picker button{display:flex;align-items:center;gap:10px;border:0;cursor:pointer;background:rgb(255 255 255/.75);color:var(--ink);border-radius:999px;padding:5px 16px 5px 5px;min-height:44px;font:600 var(--fs-sm) var(--sans);box-shadow:inset 0 0 0 1px rgb(31 58 99/.06);transition:background-color 150ms ease,color 150ms ease,transform 160ms var(--ease-out)}
+.picker button:active{transform:scale(.97)}
+.picker img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:50% 56%}
+.picker [aria-selected=true]{background:var(--ink);color:#fff}
+.picker button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.picker [aria-selected=false]:hover{background:#fff}}
+.story h3{margin:0 0 22px;font-size:var(--fs-3)}
+/* the method as four stops on a dotted line: a drawing, a short name and the time it takes */
+.process{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
+.process::before{content:"";position:absolute;left:12.5%;right:12.5%;top:31px;border-top:2px dashed #b9d6f3}
+.process li{position:relative;display:grid;justify-items:center;align-content:start;text-align:center;gap:8px}
+.process .ic{width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--blue);box-shadow:var(--soft);transition:transform 200ms var(--ease-out)}
+.process .ic svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.process b{font-weight:600;font-size:.9375rem;line-height:1.3}
+.process time{font:700 .75rem var(--sans);color:var(--blue);background:#fff;border-radius:999px;padding:3px 10px;font-variant-numeric:tabular-nums}
+@media(hover:hover) and (pointer:fine){.process li:hover .ic{transform:translateY(-3px)}}
+.cstats{display:flex;margin-top:28px;background:#fff;border-radius:24px;box-shadow:var(--soft)}
+.cstats div{flex:1;padding:16px 18px;min-width:0}
+.cstats div+div{border-left:1.5px dashed var(--line)}
+.cstats b{display:block;font:750 clamp(1.5rem,1.2rem + 1vw,2rem)/1 var(--sans);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cstats span{display:block;margin-top:6px;font-size:13px;color:var(--muted);font-weight:600;line-height:1.3}
+@media(max-width:560px){.process{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.process::before{display:none}.cstats div{padding:14px 12px}}
+.learn{margin-top:clamp(40px,6vw,72px);background:#fff;border-radius:32px;padding:clamp(18px,2.4vw,28px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:16px 32px;align-items:center;box-shadow:var(--soft)}
+.learn h3{margin:0 0 4px}
+.learn p{margin:0;color:var(--muted);font-size:15px}
+.lclass{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.lclass button{display:flex;align-items:center;gap:12px;text-align:left;border:0;cursor:pointer;background:var(--vanilla-3);border-radius:20px;padding:10px 14px 10px 10px;color:var(--ink);font:inherit;transition:background-color 150ms ease,transform 160ms var(--ease-out)}
+.lclass button:active{transform:scale(.97)}
+@media(hover:hover) and (pointer:fine){.lclass button:hover{background:var(--vanilla-2)}}
+.cal{width:78px;border-radius:22px;background:var(--creame-2);color:var(--ink);text-align:center;padding:12px 0 10px;line-height:1;box-shadow:inset 0 1.5px 0 #fff}
+.cal b{display:block;font:750 2rem/1 var(--sans);letter-spacing:-.04em;margin-bottom:4px}
+.cal span{font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--blue)}
+.lclass .cal{flex:none;width:52px;padding:8px 0 7px;border-radius:14px;background:#fff}
+.lclass .cal b{font-size:1.375rem;margin-bottom:2px}
+.lclass strong{display:block;font-weight:600;font-size:.9375rem}
+.lclass small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+@media(max-width:900px){.atelier,.craft-head,.learn{grid-template-columns:minmax(0,1fr)}.lclass{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.ing{font-size:.8125rem;padding:6px 12px 6px 6px}.ing i{width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){.turn .rim::before{animation:none}}
+
+/* ---------- order ---------- */
+.order{background:var(--creame-3)}
+.order .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.order .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.contact{grid-template-columns:minmax(0,1fr)}}
+.contact li{display:flex;flex-direction:column;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:var(--soft)}
+.contact li:nth-child(2n){background:var(--vanilla-3)}
+.contact b{font-size:.6875rem;font-weight:700;letter-spacing:.16em;margin-bottom:2px;text-transform:uppercase;color:var(--blue)}
+form{background:#fff;color:var(--ink);border-radius:38px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;box-shadow:var(--soft)}
+form .full{grid-column:1/-1}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+form label{display:grid;gap:8px;font-weight:600;font-size:var(--fs-sm)}
+form input,form select,form textarea{width:100%;min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:var(--creame-3);color:var(--ink);font:16px var(--sans);padding:10px 14px;transition:border-color 150ms ease,background-color 150ms ease}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--blue);background:#fff;outline:0}
+form textarea{min-height:110px;resize:vertical}
+.sel{position:relative;display:block}
+.ring{position:absolute;inset:-5px;border:2.5px solid var(--blue);border-radius:20px;opacity:0;pointer-events:none}
+#sent{display:none;grid-column:1/-1;background:var(--vanilla-2);border-radius:16px;padding:12px 16px;font-size:15px;margin:0}
+
+/* ---------- faq ---------- */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:860px){.faq .wrap{grid-template-columns:minmax(0,1fr)}}
+.qs{display:grid;gap:12px}
+details{background:#fff;border-radius:24px;padding:0 22px;box-shadow:var(--soft)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:72px;font:650 1.125rem/1.35 var(--sans);letter-spacing:-.015em}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--creame-2);font:400 24px var(--sans);color:var(--blue);transition:transform 200ms var(--ease-out),background-color 200ms ease}
+details[open] summary::after{transform:rotate(45deg);background:var(--vanilla)}
+summary::-webkit-details-marker{display:none}
+details p{color:var(--muted);padding-bottom:6px}
+/* accordion height is layout work, tolerated only here: short, and instant where ::details-content is unsupported */
+details::details-content{block-size:0;overflow:hidden;transition:block-size 220ms var(--ease-out),content-visibility 220ms allow-discrete}
+details[open]::details-content{block-size:auto}
+
+/* ---------- footer: a light blue-creame sky, still white-based ---------- */
+footer{background:linear-gradient(180deg,var(--creame-2),var(--creame));color:var(--ink);padding-bottom:0!important;overflow:hidden}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer h4{margin:0 0 14px;font-size:var(--fs-xs);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+footer p{color:var(--muted)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:15px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+footer .logo{margin-bottom:12px}
+.legal{border-top:1px solid rgb(31 58 99/.12);margin-top:40px;padding-top:20px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.giant{position:relative;z-index:1;font:400 clamp(110px,24vw,340px)/1 var(--script);letter-spacing:0;padding-top:.08em;color:#fff;text-align:center;margin-top:28px;transform:translateY(12%);white-space:nowrap;text-shadow:0 30px 60px rgb(31 58 99/.12)}
+@media(max-width:760px){footer .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .cols>div:first-child{grid-column:1/-1}}
+
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- toasts (Sonner principles: transitions, 400ms ease, leave the way they came) ---------- */
+#toaster{position:fixed;z-index:50;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;width:min(380px,calc(100vw - 32px));pointer-events:none}
+.toast{pointer-events:auto;display:flex;gap:12px;align-items:flex-start;background:#fff;color:var(--ink);border-radius:20px;padding:14px 14px 14px 16px;box-shadow:0 0 0 1px rgb(47 109 181/.08),0 18px 40px -14px rgb(31 58 99/.35);font-size:15px;opacity:1;transform:translateY(0);transition:opacity 400ms ease,transform 400ms ease}
+.toast::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--vanilla);box-shadow:0 0 0 3px var(--vanilla-2)}
+@starting-style{.toast{opacity:0;transform:translateY(100%)}}
+.toast[data-leaving]{opacity:0;transform:translateY(100%)}
+.toast b{display:block}
+.toast p{margin:0;color:var(--muted)}
+.toast button{flex:none;margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:var(--creame-2);color:var(--ink);font-size:18px;cursor:pointer;transition:transform 160ms var(--ease-out)}
+.toast button:active{transform:scale(.97)}
+.burst{position:fixed;z-index:60;width:12px;height:4px;border-radius:2px;pointer-events:none}
+
+/* ---------- reduced motion: fewer and gentler, not zero. Keep fades, drop movement. ---------- */
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ #intro h1 .w,#intro .btn,#intro .lead{animation-name:fade}
+ .track,.blob,.cloud,.fl svg,.hint i::after,.wig{animation:none}
+ .js .rv{transform:none;transition:opacity 400ms ease}
+ .steps img{transform:none}
+ .seats div{transform:none;transition:none}
+ .doodle path,.doodle circle{stroke-dashoffset:0;transition:none}
+ .chips .copy,details::details-content{transition:none}
+ .toast,.toast[data-leaving]{transform:none}
+ @starting-style{.toast{transform:none}}
+ .btn:active,.seg label:active span,.link:active{transform:none}
+ @media(hover:hover){.lift:hover,.cake:hover .ph img{transform:scale(1.02)}}
+}
+
+/* ---------- cake cursor (pointer devices only; added by script, so touch and no-JS keep the native cursor) ---------- */
+html.cur-on,html.cur-on *{cursor:none!important}
+html.cur-on :is(input:not([type=radio]):not([type=checkbox]),textarea){cursor:text!important}
+html.cur-on select{cursor:default!important}
+.cur{position:fixed;inset:0;pointer-events:none;z-index:2147483000;opacity:0;transition:opacity 200ms ease}
+.cur.on{opacity:1}
+.cur>*{position:absolute;left:0;top:0}
+.cur-glaze{overflow:visible;filter:drop-shadow(0 3px 3px rgb(31 58 99/.18))}
+.cur-berry{width:38px;height:38px;margin:-19px 0 0 -19px;filter:drop-shadow(0 3px 4px rgb(31 58 99/.25))}
+.cur-sprinkle{width:4px;height:11px;margin:-5px 0 0 -2px;border-radius:3px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <path id="dripP" d="M0,0 H1200 V18 C1188.0,18 1186.7,52 1166.7,52 C1146.7,52 1145.3,18 1133.3,18 C1121.3,18 1120.0,32 1100.0,32 C1080.0,32 1078.7,18 1066.7,18 C1054.7,18 1053.3,64 1033.3,64 C1013.3,64 1012.0,18 1000.0,18 C988.0,18 986.7,38 966.7,38 C946.7,38 945.3,18 933.3,18 C921.3,18 920.0,46 900.0,46 C880.0,46 878.7,18 866.7,18 C854.7,18 853.3,28 833.3,28 C813.3,28 812.0,18 800.0,18 C788.0,18 786.7,58 766.7,58 C746.7,58 745.3,18 733.3,18 C721.3,18 720.0,36 700.0,36 C680.0,36 678.7,18 666.7,18 C654.7,18 653.3,42 633.3,42 C613.3,42 612.0,18 600.0,18 C588.0,18 586.7,70 566.7,70 C546.7,70 545.3,18 533.3,18 C521.3,18 520.0,34 500.0,34 C480.0,34 478.7,18 466.7,18 C454.7,18 453.3,48 433.3,48 C413.3,48 412.0,18 400.0,18 C388.0,18 386.7,30 366.7,30 C346.7,30 345.3,18 333.3,18 C321.3,18 320.0,56 300.0,56 C280.0,56 278.7,18 266.7,18 C254.7,18 253.3,40 233.3,40 C213.3,40 212.0,18 200.0,18 C188.0,18 186.7,62 166.7,62 C146.7,62 145.3,18 133.3,18 C121.3,18 120.0,33 100.0,33 C80.0,33 78.7,18 66.7,18 C54.7,18 53.3,44 33.3,44 C13.3,44 12.0,18 -0.0,18 Z"/>
+  <symbol id="rose" viewBox="0 0 40 40"><path d="M20 9c6 0 10 4 10 10s-5 11-10 11-9-4-9-9 3-8 8-8 7 3 7 6-2 6-6 6-5-2-5-4 2-4 4-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <!-- clay sweets: radial gradients give the soft 3D look of the film -->
+  <radialGradient id="gR" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff8fa6"/><stop offset=".55" stop-color="#e2405f"/><stop offset="1" stop-color="#a51d40"/></radialGradient>
+  <radialGradient id="gB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9fb3ea"/><stop offset=".6" stop-color="#4a5fa8"/><stop offset="1" stop-color="#26346e"/></radialGradient>
+  <radialGradient id="gE" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf8"/><stop offset=".7" stop-color="#f6ead6"/><stop offset="1" stop-color="#e4d0b0"/></radialGradient>
+  <radialGradient id="gM" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#f2f9ff"/><stop offset=".7" stop-color="#bbdfff"/><stop offset="1" stop-color="#8fc2ef"/></radialGradient>
+  <radialGradient id="gV" cx=".4" cy=".25" r=".9"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#ffdda5"/><stop offset="1" stop-color="#f2b25f"/></radialGradient>
+  <radialGradient id="gS" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#fff7d6"/><stop offset="1" stop-color="#f2cf6a"/></radialGradient>
+  <symbol id="d-rasp" viewBox="0 0 64 64"><g fill="url(#gR)"><circle cx="22" cy="24" r="9"/><circle cx="36" cy="22" r="9"/><circle cx="44" cy="34" r="9"/><circle cx="28" cy="36" r="9"/><circle cx="20" cy="46" r="8"/><circle cx="34" cy="48" r="8"/><circle cx="46" cy="47" r="7"/></g><g fill="#fff" opacity=".45"><circle cx="19" cy="21" r="2.4"/><circle cx="33" cy="19" r="2.4"/><circle cx="25" cy="33" r="2.2"/><circle cx="41" cy="31" r="2.2"/></g><path d="M28 14c2-5 8-6 10-2-4 0-6 1-10 2z" fill="#7cc48a"/></symbol>
+  <symbol id="d-blue" viewBox="0 0 64 64"><circle cx="32" cy="34" r="22" fill="url(#gB)"/><path d="M32 16l3 5 5-2-2 5 4 3-6 0-4 4-4-4-6 0 4-3-2-5 5 2z" fill="#1f2a5a" opacity=".55"/><ellipse cx="24" cy="28" rx="5" ry="3.5" fill="#fff" opacity=".4"/></symbol>
+  <symbol id="d-egg" viewBox="0 0 64 64"><path d="M32 6c12 0 20 20 20 33S43 60 32 60 12 52 12 39 20 6 32 6z" fill="url(#gE)"/><ellipse cx="25" cy="24" rx="4" ry="7" fill="#fff" opacity=".8"/></symbol>
+  <symbol id="d-mac" viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="24" ry="12" fill="url(#gM)"/><rect x="10" y="30" width="44" height="7" rx="3.5" fill="#ffdda5"/><ellipse cx="32" cy="27" rx="24" ry="13" fill="url(#gM)"/><ellipse cx="24" cy="22" rx="8" ry="3" fill="#fff" opacity=".5"/></symbol>
+  <symbol id="d-swirl" viewBox="0 0 64 64"><ellipse cx="32" cy="50" rx="24" ry="9" fill="url(#gV)"/><ellipse cx="32" cy="41" rx="20" ry="8.5" fill="url(#gM)"/><ellipse cx="32" cy="32" rx="15" ry="7.5" fill="url(#gV)"/><ellipse cx="32" cy="24" rx="10" ry="6" fill="url(#gM)"/><path d="M32 8c5 4 6 9 2 13-3 2-5 2-6 1" fill="url(#gV)"/><ellipse cx="24" cy="39" rx="6" ry="2" fill="#fff" opacity=".6"/></symbol>
+  <symbol id="d-star" viewBox="0 0 64 64"><path d="M32 4c3 16 12 25 28 28-16 3-25 12-28 28C29 44 20 35 4 32 20 29 29 20 32 4z" fill="url(#gS)"/></symbol>
+  <symbol id="d-sprk" viewBox="0 0 64 64"><rect x="8" y="24" width="48" height="16" rx="8" fill="currentColor"/><rect x="14" y="27" width="30" height="4" rx="2" fill="#fff" opacity=".55"/></symbol>
+ </defs>
+</svg>
+
+<header id="hdr" class="open">
+ <div class="island glass" id="island">
+  <a class="logo" href="#top" aria-label="Rosette cake studio home"><img src="img/logo-96.png" srcset="img/logo-96.png 2x, img/logo-192.png 3x" width="44" height="44" alt=""><span>Rosette</span></a>
+  <div class="isl-mid">
+   <nav class="nav" id="nav" aria-label="Main"><span class="hl" aria-hidden="true"></span><a href="#cakes">Cakes</a><a href="#build">Design yours</a><a href="#how">How it works</a><a href="#craft">The craft</a><a href="#faq">FAQ</a></nav>
+   <div class="now" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="#e7f3ff"/><circle id="now-ring" cx="12" cy="12" r="9" stroke="#2f6db5" stroke-linecap="round" stroke-dasharray="56.55" stroke-dashoffset="56.55"/></svg><span id="now-t">Watch it bake</span></div>
+  </div>
+  <a class="btn" href="#order">Order a cake</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><i></i><i></i></button>
+ </div>
+</header>
+<nav class="sheet glass" id="sheet" aria-label="Menu"><a href="#cakes">Cakes</a><a href="#build">Design yours</a><a href="#how">How it works</a><a href="#craft">The craft</a><a href="#faq">FAQ</a><a href="#order">Order a cake</a></nav>
+
+<main id="top">
+ <!-- Cinematic hero: scroll position picks the frame, so scrolling up plays it backwards -->
+ <section class="scrolly" id="film-track" aria-label="Watch a cake being made">
+  <div class="stage">
+   <canvas id="film" role="img" aria-label="Animated pastel kitchen: milk and eggs are poured into flour, the batter is whisked, baked in a blue oven, frosted pink and topped with fresh berries"></canvas>
+   <div class="veil"></div>
+
+   <div class="cap" id="intro">
+    <span class="eyebrow">Rosette cake studio</span>
+    <h1>Made-to-order cakes, baked <em>from scratch</em></h1>
+    <p class="lead">Birthdays, weddings and every Tuesday that deserves it. Scroll to watch one come together, then design your own.</p>
+    <div class="ctas"><a class="btn" href="#build">Design your cake</a><a class="btn soft" href="#cakes">See signature cakes</a></div>
+   </div>
+   <div class="cap" data-cap><span class="num">01</span> <span class="eyebrow">Fresh milk &amp; flour</span><h2>It starts with <em>simple things</em></h2><p>Whole milk, stone-ground flour and real vanilla, measured by hand every morning.</p></div>
+   <div class="cap" data-cap><span class="num">02</span> <span class="eyebrow">Free-range eggs</span><h2>Cracked <em>to order</em></h2><p>Eggs from a farm 20 km away, folded in slowly for a light, tender sponge.</p></div>
+   <div class="cap" data-cap><span class="num">03</span> <span class="eyebrow">Whisked by hand</span><h2>Air is an <em>ingredient</em></h2><p>We whisk until the batter ribbons off the whisk. No shortcuts, no premixes.</p></div>
+   <div class="cap" data-cap><span class="num">04</span> <span class="eyebrow">Into the oven</span><h2>Baked <em>the day before</em></h2><p>Sponges bake low and slow the day before your date, never frozen.</p></div>
+   <div class="cap" data-cap><span class="num">05</span> <span class="eyebrow">Swiss meringue buttercream</span><h2>Frosted <em>by hand</em></h2><p>Swiss meringue buttercream, spread on the morning you collect.</p></div>
+   <div class="cap" id="outro"><span class="eyebrow">Fresh berries on top</span><h2>Now make it <em>yours</em></h2><p>Pick a signature flavour or build your cake layer by layer. We bake it fresh for your date.</p><div class="ctas"><a class="btn" href="#build">Design your cake</a><a class="btn ghost" href="#cakes">Signature cakes</a></div><svg class="doodle sun" viewBox="0 0 64 64" aria-hidden="true"><path pathLength="1" d="M32 32c0-2 3-3 4-1s-1 5-4 5-6-3-5-7 6-7 10-5 6 6 4 10-8 8-13 6"/><path pathLength="1" d="M32 12V5M32 52v7M12 32H5M52 32h7M18 18l-5-5M46 46l5 5M46 18l5-5M18 46l-5 5"/></svg></div>
+
+   <div class="rail" id="rail" aria-label="Jump to a step"></div>
+   <div class="meter" aria-hidden="true"><span>SCROLL TO BAKE</span><span class="bar"><i id="bar"></i></span><output id="fcount">001 / 120</output></div>
+   <div class="hint" id="hint" aria-hidden="true"><i></i>Scroll</div>
+   <div class="loader" id="loader" role="status"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#e7f3ff" stroke-width="3"/><circle id="ldr" cx="12" cy="12" r="9" fill="none" stroke="#2f6db5" stroke-width="3" stroke-linecap="round" stroke-dasharray="56.5" stroke-dashoffset="56.5"/></svg><span id="ldt">Preheating the oven</span></div>
+  </div>
+ </section>
+
+ <div class="ribbon" aria-hidden="true"><div class="track"></div></div>
+ <div class="ribbon two" aria-hidden="true"><div class="track"></div></div>
+
+ <section class="band" id="cakes" data-decor="cakes">
+  <div class="wrap">
+   <div class="head rv">
+    <div>
+     <span class="eyebrow">Signature cakes</span>
+     <h2>Our most-loved <em>flavours</em></h2>
+     <p class="sub">Each comes as a 6-inch cake and can be scaled up when you order.</p>
+    </div>
+    <div class="chips">
+     <div class="row" role="group" aria-label="Filter cakes" id="chips"></div>
+     <div class="row copy" id="chips-copy" aria-hidden="true"></div>
+    </div>
+   </div>
+   <div class="grid rv" id="menu"></div>
+   <p class="note">Sample menu, prices, dates and contact details throughout this page: replace with your own.</p>
+  </div>
+ </section>
+
+ <svg class="drip" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" style="color:#fff;background:#eef7ff"><use href="#dripP" fill="currentColor"/></svg>
+ <section class="band builder" id="build" data-decor="build">
+  <div class="wrap">
+   <div class="rv">
+    <span class="eyebrow">Cake designer</span>
+    <h2>Design your <em>own</em> cake</h2>
+    <p class="lead">Choose each layer and watch it come together. The price updates as you go, and the request lands in our inbox with everything filled in.</p>
+    <div id="opts"></div>
+    <label for="msg"><b>Message on the cake</b> <span class="sub">(optional, up to 24 characters)</span></label>
+    <input type="text" id="msg" maxlength="24" placeholder="Happy birthday, Mia">
+   </div>
+   <div class="pv rv">
+   <svg class="doodle wig d1" viewBox="0 0 48 64" aria-hidden="true"><path pathLength="1" d="M30 4C14 20 14 44 30 60"/><path pathLength="1" d="M42 16c-7 9-7 23 0 32"/></svg>
+   <svg class="doodle wig d2" viewBox="0 0 48 64" aria-hidden="true"><path pathLength="1" d="M18 4c16 16 16 40 0 56"/><path pathLength="1" d="M6 16c7 9 7 23 0 32"/></svg>
+   <svg class="doodle wig d3" viewBox="0 0 48 64" aria-hidden="true"><path pathLength="1" d="M8 8c12 4 18 14 20 28"/></svg>
+   <div class="preview" aria-live="polite">
+    <div class="pics" id="pics">
+     <div class="stack2"><svg id="b-cake" viewBox="0 0 400 400" role="img" aria-label="Preview of your cake"></svg><svg class="old" viewBox="0 0 400 400" aria-hidden="true"></svg></div>
+     <div class="slice"><div class="stack2"><svg id="b-slice" viewBox="0 0 200 150" role="img" aria-label="Cross-section of your cake"></svg><svg class="old" viewBox="0 0 200 150" aria-hidden="true"></svg></div><small>Inside</small></div>
+    </div>
+    <p id="summary"></p>
+    <div class="total">
+     <div><span>Estimated price</span><b><number-flow id="price">$0</number-flow></b><span id="serves"></span></div>
+     <button class="btn" id="request" type="button">Request this cake</button>
+    </div>
+   </div>
+   </div>
+  </div>
+ </section>
+ <svg class="drip" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" style="color:#d3e9ff;background:#fff"><use href="#dripP" fill="currentColor"/></svg>
+
+ <section class="band how" id="how" data-decor="how">
+  <div class="wrap">
+   <div class="rv">
+    <span class="eyebrow">How it works</span>
+    <h2>From idea to <em>cake stand</em></h2>
+    <p class="lead">No accounts, no checkout maze. A real baker reads every request.</p>
+   </div>
+   <ol class="steps" id="steps">
+    <li class="rv"><figure><img src="frames/f001.jpg" srcset="frames/f001.jpg 1280w, frames/hd/f001.jpg 1920w" sizes="(max-width:560px) 92vw, (max-width:980px) 46vw, 300px" alt="Ingredients laid out on a pastel kitchen counter" loading="lazy" decoding="async"></figure><em>Today</em><h3>Tell us your idea</h3><p>Use the designer, pick a signature cake or just describe what you're picturing and the date you need it.</p></li>
+    <li class="rv"><figure><img src="frames/f040.jpg" srcset="frames/f040.jpg 1280w, frames/hd/f040.jpg 1920w" sizes="(max-width:560px) 92vw, (max-width:980px) 46vw, 300px" alt="Milk being poured into a bowl of flour" loading="lazy" decoding="async"></figure><em>Within 1 working day</em><h3>We confirm</h3><p>You get a final quote and a sketch for custom designs. A 30% deposit holds your date.</p></li>
+    <li class="rv"><figure><img src="frames/f085.jpg" srcset="frames/f085.jpg 1280w, frames/hd/f085.jpg 1920w" sizes="(max-width:560px) 92vw, (max-width:980px) 46vw, 300px" alt="Batter poured into a pink cake pan in front of a blue oven" loading="lazy" decoding="async"></figure><em>The day before</em><h3>We bake</h3><p>Sponges are baked the day before and decorated on the morning of pickup, never frozen.</p></li>
+    <li class="rv"><figure><img src="frames/f120.jpg" srcset="frames/f120.jpg 1280w, frames/hd/f120.jpg 1920w" sizes="(max-width:560px) 92vw, (max-width:980px) 46vw, 300px" alt="Finished pink frosted cake topped with raspberries and blueberries" loading="lazy" decoding="async"></figure><em>Your day</em><h3>Pickup or delivery</h3><p>Collect from the studio, or we deliver in a chilled van within 15 km for a flat fee.</p></li>
+   </ol>
+  </div>
+ </section>
+ <svg class="drip" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" style="color:#fff;background:var(--vanilla-3)"><use href="#dripP" fill="currentColor"/></svg>
+
+ <section class="band craft" id="craft" data-decor="classes">
+  <div class="wrap">
+   <div class="craft-head rv" style="position:relative">
+    <svg class="doodle" viewBox="0 0 64 64" aria-hidden="true" style="right:-10px;top:-56px;width:64px;color:var(--apricot)"><path pathLength="1" d="M32 32c0-2 3-3 4-1s-1 5-4 5-6-3-5-7 6-7 10-5 6 6 4 10-8 8-13 6"/><path pathLength="1" d="M32 12V5M32 52v7M12 32H5M52 32h7M18 18l-5-5M46 46l5 5M46 18l5-5M18 46l-5 5"/></svg>
+    <div><span class="eyebrow">The art of baking</span><h2>The craft behind <em>every cake</em></h2></div>
+    <p class="sub">Pick a cake, give the turntable a spin, and see how it comes together.</p>
+   </div>
+   <div class="atelier rv">
+    <div class="turn" id="turn" aria-hidden="true">
+     <div class="rim"><div class="disc"><img id="cr-img" src="img/cakes/blueberry.jpg" width="1376" height="768" alt="" decoding="async"><img class="old" src="img/cakes/blueberry.jpg" width="1376" height="768" alt=""></div></div>
+     <ul class="orbit" id="orbit"></ul>
+     <span class="spin-hint"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>Drag to spin</span>
+    </div>
+    <div class="story">
+     <div class="picker" role="tablist" aria-label="Signature cakes" id="cr-tabs"></div>
+     <div role="tabpanel" id="cr-panel" aria-labelledby="crt-0">
+      <h3 id="cr-name">Blueberry &amp; vanilla bean</h3>
+      <ol class="process" id="cr-steps"></ol>
+      <div class="cstats" id="cr-stats"></div>
+     </div>
+    </div>
+   </div>
+   <div class="learn rv">
+    <div><h3>Learn it in our kitchen</h3><p>Hands-on classes, eight bakers at most. Aprons, tools and ingredients included.</p></div>
+    <div class="lclass" id="class-list"></div>
+   </div>
+  </div>
+ </section>
+ <svg class="drip" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" style="color:var(--vanilla-2);background:var(--creame-3)"><use href="#dripP" fill="currentColor"/></svg>
+
+ <section class="band order" id="order" data-decor="order">
+  <div class="wrap">
+   <div class="rv">
+    <span class="eyebrow">Order</span>
+    <h2>Request your <em>cake</em></h2>
+    <p class="lead">Send the details and we'll reply within one working day with a confirmed quote. Nothing is charged until you approve it.</p>
+    <ul class="contact">
+     <li><b>Studio</b>14 Baker's Row, Riverside</li>
+     <li><b>Phone</b><a href="tel:+15550142290">(555) 014-2290</a></li>
+     <li><b>Email</b><a href="mailto:hello@rosette.example">hello@rosette.example</a></li>
+     <li><b>Open</b>Tue–Sat 8am–6pm, Sun 9am–2pm</li>
+    </ul>
+   </div>
+   <form id="form" class="rv" novalidate>
+    <label>Your name<input id="f-name" name="name" required autocomplete="name"></label>
+    <label>Email<input id="f-email" name="email" type="email" required autocomplete="email"></label>
+    <label>Date needed<input id="f-date" name="date" type="date" required></label>
+    <label>Guests<input id="f-guests" name="guests" type="number" min="1" placeholder="12"></label>
+    <label class="full">What would you like?<span class="sel"><select id="f-item" name="item"></select><span class="ring" id="ring"></span></span></label>
+    <label class="full">Details and allergies<textarea id="f-notes" name="notes" placeholder="Theme, colours, dietary needs, delivery address…"></textarea></label>
+    <p id="sent" role="alert"></p>
+    <div class="full"><button class="btn" id="send" type="submit" style="width:100%">Send request</button></div>
+   </form>
+  </div>
+ </section>
+ <svg class="drip" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" style="color:var(--creame-3);background:#fff"><use href="#dripP" fill="currentColor"/></svg>
+
+ <section class="band faq" id="faq" data-decor="faq">
+  <div class="wrap">
+   <div class="rv">
+    <span class="eyebrow">FAQ</span>
+    <h2>Good to <em>know</em></h2>
+    <p class="sub">Can't find your answer? Call the studio during opening hours.</p>
+   </div>
+   <div class="qs rv">
+    <details open><summary>How far ahead should I order?</summary><p>Three days for single-tier cakes, two weeks for tiered and wedding cakes. Short notice? Call us: we often have room midweek.</p></details>
+    <details><summary>Can you handle allergies?</summary><p>We offer gluten-free and egg-free versions of most flavours, and vegan on request. Our kitchen handles nuts, dairy, wheat and eggs, so we can't guarantee a cake is free of traces.</p></details>
+    <details><summary>Do you deliver?</summary><p>Yes, within 15 km in a chilled van for a flat fee. Tiered cakes are delivered and set up on site.</p></details>
+    <details><summary>What if my plans change?</summary><p>Change the design or date free of charge up to 72 hours before. Deposits are refundable up to 7 days before your date.</p></details>
+    <details><summary>How do I store the cake?</summary><p>Keep it in the fridge and take it out an hour before serving so the buttercream softens. It's best eaten within three days.</p></details>
+   </div>
+  </div>
+ </section>
+</main>
+
+<svg class="drip" viewBox="0 0 1200 72" preserveAspectRatio="none" aria-hidden="true" style="color:#fff;background:var(--creame-2)"><use href="#dripP" fill="currentColor"/></svg>
+<footer class="band" data-decor="foot">
+ <div class="wrap cols">
+  <div>
+   <a class="logo" href="#top"><img src="img/logo-96.png" width="44" height="44" alt="">Rosette</a>
+   <p>A small cake studio baking to order with real butter, free-range eggs and seasonal fruit.</p>
+  </div>
+  <div><h4>Cakes</h4><ul><li><a href="#cakes">Signature cakes</a></li><li><a href="#build">Design your own</a></li><li><a href="#order">Wedding enquiries</a></li></ul></div>
+  <div><h4>Studio</h4><ul><li><a href="#craft">The craft</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+  <div><h4>Visit</h4><ul><li>14 Baker's Row</li><li>Tue–Sat 8am–6pm</li><li>Sun 9am–2pm</li></ul></div>
+ </div>
+ <div class="wrap legal"><span>© <span id="yr">2026</span> Rosette cake studio</span><span>Baked to order, never frozen</span></div>
+ <div class="giant" aria-hidden="true">Rosette</div>
+ <div id="toaster" aria-live="polite"></div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const mix=(c,p,w='#fff')=>`color-mix(in srgb,${c} ${p}%,${w})`;
+const EO='cubic-bezier(0.23, 1, 0.32, 1)';
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const FINE=matchMedia('(hover: hover) and (pointer: fine)');
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*.299+((n>>8)&255)*.587+(n&255)*.114)/255};
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+let uid=0;
+
+/* =====================================================================
+   CINEMATIC HERO: 120 frames scrubbed by scroll
+   Scroll sets a target frame; a light lerp eases the drawn frame toward it,
+   so the film glides forward on scroll down and rewinds on scroll up.
+   Drawing happens in rAF only while the frame is still changing.
+   ===================================================================== */
+// Two frame sets: HD (1920px, the source size) whenever the canvas needs more than ~1.15x the standard 1280px set
+// (retina laptops, large monitors, tall phone screens), so frames are never upscaled into blur.
+const DPR=Math.min(devicePixelRatio||1,2);
+const HD=Math.max(innerWidth/1280,innerHeight/720)*DPR>1.1;
+const N=120,src=i=>`frames/${HD?'hd/':''}f${String(i+1).padStart(3,'0')}.jpg`;
+const track=$('#film-track'),canvas=$('#film'),ctx=canvas.getContext('2d');
+const frames=new Array(N),ready=new Uint8Array(N);
+let loaded=0,cur=0,target=0,drawnImg=-1,raf=0,trackTop=0,trackLen=1,cw=0,ch=0;
+
+// Priority order: the first frame, then a coarse pass across the whole film (so scrubbing works early), then the gaps.
+const order=[0];
+for(const step of [12,4,1])for(let i=0;i<N;i+=step)if(!order.includes(i))order.push(i);
+const ldr=$('#ldr'),ldt=$('#ldt'),loader=$('#loader');
+order.forEach(i=>{
+ const im=new Image();im.decoding='async';
+ // decoded off the main thread before the first draw, so scrubbing never stalls on a JPEG decode
+ const ok=()=>{ready[i]=1;loaded++;
+  ldr.style.strokeDashoffset=56.5*(1-loaded/N);
+  ldt.textContent=loaded<N?`Preheating the oven ${Math.round(loaded/N*100)}%`:'Ready';
+  if(loaded===N)loader.classList.add('done');
+  schedule();};
+ const fail=()=>{loaded++;if(loaded===N)loader.classList.add('done')};
+ im.src=src(i);frames[i]=im;
+ (im.decode?im.decode():new Promise((r,j)=>{im.onload=r;im.onerror=j})).then(ok,fail);
+});
+
+function size(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ cw=canvas.clientWidth;ch=canvas.clientHeight;
+ canvas.width=Math.round(cw*dpr);canvas.height=Math.round(ch*dpr);
+ // resizing resets context state, so smoothing is set after every resize
+ ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+ trackTop=track.getBoundingClientRect().top+scrollY;
+ // captions share the opening headline's top edge, measured from its centred position
+ $('.stage').style.setProperty('--cap-top',$('#intro').offsetTop+'px');
+ trackLen=Math.max(1,track.offsetHeight-innerHeight);
+ drawnImg=-1;schedule();
+}
+function nearest(i){for(let d=0;d<N;d++){if(i-d>=0&&ready[i-d])return i-d;if(i+d<N&&ready[i+d])return i+d}return -1}
+/* Framing: full-screen "cover", drawn once per frame straight from the decoded image (no blurred fill, no white wash).
+   On phones the focal point sits a little left of centre, where the bowl and hands are. */
+function paint(i){
+ const k=nearest(i);if(k<0||k===drawnImg)return;
+ const im=frames[k],W=canvas.width,H=canvas.height,iw=im.naturalWidth,ih=im.naturalHeight;
+ const sc=Math.max(W/iw,H/ih),w=Math.round(iw*sc),h=Math.round(ih*sc),fx=H>W?.42:.5;
+ ctx.drawImage(im,Math.round((W-w)*fx),Math.round((H-h)/2),w,h);drawnImg=k;
+}
+
+// Story beats, in progress units (0–1 across the track). Each caption fades and drifts through its window.
+const caps=[...document.querySelectorAll('[data-cap]')];
+const beats=[[.06,.27],[.27,.48],[.48,.64],[.64,.79],[.79,.91]];
+const intro=$('#intro'),outro=$('#outro'),bar=$('#bar'),fcount=$('#fcount'),hint=$('#hint');
+const rail=$('#rail');
+rail.innerHTML=['Milk & flour','Eggs','Whisk','Bake','Frost','Berries'].map((t,i)=>`<button type="button" data-beat="${i}"><span>${t}</span><i></i></button>`).join('');
+const dots=[...rail.children];
+rail.addEventListener('click',e=>{
+ const b=e.target.closest('[data-beat]');if(!b)return;
+ const i=+b.dataset.beat,p=i<5?(beats[i][0]+beats[i][1])/2:.97;
+ scrollTo({top:trackTop+p*trackLen,behavior:RM.matches?'auto':'smooth'});
+});
+let lastBeat=-1;
+function overlays(p){
+ const still=RM.matches;
+ // intro: holds, then lifts away
+ const io=1-clamp((p-.03)/.06);
+ intro.style.opacity=io;intro.style.transform=`translate3d(0,${still?0:-Math.round((1-io)*40)}px,0)`;
+ intro.style.visibility=io<.01?'hidden':'visible';
+ caps.forEach((c,i)=>{
+  const[a,b]=beats[i],t=(p-a)/(b-a),o=t<0||t>1?0:Math.min(1,t/.22,(1-t)/.22);
+  c.style.opacity=o;c.style.visibility=o<.01?'hidden':'visible';
+  c.style.transform=still?'none':`translate3d(0,${Math.round((.5-clamp(t))*60)}px,0)`;
+ });
+ const oo=clamp((p-.9)/.06);
+ outro.style.opacity=oo;outro.classList.toggle('on',oo>.6);outro.style.visibility=oo<.01?'hidden':'visible';
+ outro.style.transform=`translate3d(0,${still?0:Math.round((1-oo)*30)}px,0)`;
+ bar.style.transform=`scaleX(${Math.max(.001,p)})`;
+ fcount.textContent=`${String(Math.round(p*(N-1))+1).padStart(3,'0')} / ${N}`;
+ hint.style.opacity=p>.02?0:1;
+ let beat=p>=.91?5:beats.findIndex(([a,b])=>p>=a&&p<b);if(beat<0)beat=0;
+ if(beat!==lastBeat){dots.forEach((d,i)=>d.setAttribute('aria-current',i===beat));lastBeat=beat}
+}
+
+/* ---------- floating decor with gentle parallax (wrapper translates, inner svg bobs in CSS) ---------- */
+const decor={  /* [kind, x%, y%, size, parallax speed, colour] */
+ cakes:[['swirl',4,14,58,.18],['blue',92,10,40,.3],['mac',88,62,70,.12],['sprk',8,70,34,.35,'#ffdda5'],['star',50,4,28,.25],['sprk',96,40,30,.28,'#bbdfff'],['blob',-8,30,420,0,'#e7f3ff'],['blob',80,80,380,0,'#fff1d9']],
+ build:[['cloud',36,2,200],['cloud',-6,58,260],['cloud',74,90,300],['egg',3,40,52,.2],['star',46,6,28,.3],['blue',4,84,36,.25],['sprk',94,12,32,.32,'#ffdda5']],
+ how:[['mac',92,6,64,.15],['swirl',6,8,50,.25],['sprk',90,80,30,.35,'#bbdfff'],['blue',50,92,30,.2],['blob',90,20,420,0,'#e7f3ff'],['blob',0,90,380,0,'#fff1d9']],
+ classes:[['egg',5,12,48,.18],['blue',90,74,42,.3],['sprk',3,82,30,.3,'#bbdfff'],['blob',-6,20,420,0,'#ffffff']],
+ order:[['cloud',70,6,240],['blue',4,10,40,.25],['mac',3,72,60,.15],['star',50,90,26,.3],['sprk',96,30,30,.3,'#ffdda5']],
+ faq:[['swirl',3,20,48,.25],['sprk',96,70,30,.3,'#ffdda5'],['blob',-6,90,380,0,'#e7f3ff']],
+ foot:[['cloud',30,0,240],['star',90,14,30,.2],['blue',6,40,32,.25]]
+};
+const flo=[];
+document.querySelectorAll('[data-decor]').forEach(sec=>{
+ const d=document.createElement('div');d.className='decor';d.setAttribute('aria-hidden','true');
+ d.innerHTML=decor[sec.dataset.decor].map(([k,x,y,s,sp,c])=>k==='cloud'
+  ?`<i class="cloud" style="left:${x}%;top:${y}%;--w:${s}px"></i>`
+  :k==='blob'
+  ?`<i class="blob" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;margin:-${s/2}px 0 0 -${s/2}px;--c:${c}"></i>`
+  :`<i class="fl" data-sp="${sp}" style="left:${x}%;top:${y}%;width:${s}px;margin-left:-${s/2}px;${c?`color:${c}`:''}"><svg viewBox="0 0 64 64"><use href="#d-${k}"/></svg></i>`).join('');
+ sec.prepend(d);
+ d.querySelectorAll('.fl').forEach(el=>flo.push({el,sec,sp:+el.dataset.sp,top:0,h:0,on:false}));
+});
+function measureDecor(){flo.forEach(f=>{f.top=f.sec.getBoundingClientRect().top+scrollY;f.h=f.sec.offsetHeight})}
+// Only sections on screen get parallax work.
+const decIO=new IntersectionObserver(es=>es.forEach(e=>flo.forEach(f=>{if(f.sec===e.target)f.on=e.isIntersecting})),{rootMargin:'100px'});
+new Set(flo.map(f=>f.sec)).forEach(s=>decIO.observe(s));
+function parallax(){
+ if(RM.matches)return;
+ const mid=scrollY+innerHeight/2;
+ for(const f of flo)if(f.on){const off=(mid-(f.top+f.h/2))*-f.sp;f.el.style.transform=`translate3d(0,${off.toFixed(1)}px,0)`}
+}
+
+/* ---------- one rAF loop for everything scroll-driven ---------- */
+function frame(){
+ raf=0;
+ const p=clamp((scrollY-trackTop)/trackLen);
+ target=p*(N-1);
+ cur=RM.matches?target:cur+(target-cur)*.16;
+ if(Math.abs(target-cur)<.02)cur=target;
+ if(scrollY<trackTop+trackLen+innerHeight){paint(Math.round(cur));overlays(cur/(N-1))}
+ parallax();
+ if(cur!==target)raf=requestAnimationFrame(frame);
+}
+function schedule(){raf||=requestAnimationFrame(frame)}
+addEventListener('scroll',schedule,{passive:true});
+let rz;document.fonts?.ready.then(()=>size());
+addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{size();measureDecor()},120)});
+document.fonts?.ready.then(()=>{size();measureDecor()});
+size();measureDecor();
+
+/* ---------- header island ---------- */
+{
+ const hdr=$('#hdr'),isl=$('#island'),mid=$('.isl-mid'),nav=$('#nav'),now=$('.now'),nowT=$('#now-t'),ring=$('#now-ring');
+ const hl=nav.querySelector('.hl'),links=[...nav.querySelectorAll('a')],sheet=$('#sheet'),mb=$('.menu-btn');
+ const wide=matchMedia('(min-width:941px)'),finePtr=matchMedia('(hover:hover) and (pointer:fine)');
+ const names={'film-track':'Watch it bake',cakes:'Signature cakes',build:'Design your cake',how:'How it works',craft:'The art of baking',order:'Order a cake',faq:'Questions'};
+ let active=null,shown=null,label=names['film-track'],hovering=false;
+ // clip the highlight to a link
+ const to=a=>{
+  if(!a||!hdr.classList.contains('open')){hl.classList.remove('on');shown=null;return}
+  const n=hl.getBoundingClientRect(),r=a.getBoundingClientRect();
+  if(!shown)hl.classList.add('snap');
+  hl.style.clipPath=`inset(0 ${(n.right-r.right).toFixed(1)}px 0 ${(r.left-n.left).toFixed(1)}px round 999px)`;
+  if(!shown){hl.offsetWidth;hl.classList.remove('snap')}
+  hl.classList.add('on');shown=a;
+ };
+ // the island is open at the top of the page, or while you point at it or tab through it
+ function fit(){
+  const open=wide.matches&&(scrollY<140||hovering||isl.contains(document.activeElement));
+  hdr.classList.toggle('open',open);
+  mid.style.width=(open?nav.offsetWidth:now.offsetWidth)+'px';
+  if(!open)to(null);else if(!hovering)to(active);
+ }
+ isl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovering=true;fit()}});
+ isl.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovering=false;fit()}});
+ isl.addEventListener('focusin',fit);isl.addEventListener('focusout',()=>setTimeout(fit));
+ if(finePtr.matches){links.forEach(a=>a.addEventListener('pointerenter',()=>to(a)));nav.addEventListener('pointerleave',()=>to(active))}
+ nav.addEventListener('focusin',e=>{if(e.target.matches('a'))setTimeout(()=>to(e.target),20)});
+ // which section you're in: the one crossing the upper third of the screen
+ const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+   if(!e.isIntersecting)return;
+   const id=e.target.id;
+   active=links.find(a=>a.hash==='#'+id)||null;
+   links.forEach(a=>a.setAttribute('aria-current',a===active));
+   if(!nav.matches(':hover'))to(active);
+   const t=names[id];
+   if(t&&t!==label){label=t;nowT.textContent=t;
+    if(!RM.matches)nowT.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:240,easing:EO});
+    fit()}
+  });
+ },{rootMargin:'-30% 0px -65% 0px'});
+ Object.keys(names).forEach(id=>{const el=document.getElementById(id);if(el)spy.observe(el)});
+ let ticking=0;
+ addEventListener('scroll',()=>{if(ticking)return;ticking=requestAnimationFrame(()=>{ticking=0;
+  const p=scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  ring.style.strokeDashoffset=(56.55*(1-p)).toFixed(2);
+  if((scrollY<140)!==hdr.classList.contains('open')||!wide.matches)fit();
+ })},{passive:true});
+ // phone sheet
+ const setOpen=o=>{sheet.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+ mb.addEventListener('click',()=>setOpen(!sheet.classList.contains('open')));
+ sheet.addEventListener('click',e=>{if(e.target.closest('a'))setOpen(false)});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open')){setOpen(false);mb.focus()}});
+ addEventListener('pointerdown',e=>{if(sheet.classList.contains('open')&&!sheet.contains(e.target)&&!mb.contains(e.target))setOpen(false)});
+ wide.addEventListener('change',fit);addEventListener('resize',()=>{fit();if(shown)to(shown)});
+ fit();document.fonts?.ready.then(fit);
+}
+// split the headline into words for a one-time, staggered entrance (non-uniform gaps)
+{const h=$('#intro h1'),wd=[0,70,120,170,240,290,330];let k=0;
+ const wrap=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='w';s.textContent=t;s.style.animationDelay=(wd[Math.min(k,wd.length-1)]+Math.max(0,k-6)*40)+'ms';k++;f.append(s)}});c.replaceWith(f)}else wrap(c)})};
+ wrap(h);}
+
+/* ---------- scroll reveals: once, with short non-uniform stagger inside groups ---------- */
+const stag=[0,70,120,160,190,210];
+const revIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('on');revIO.unobserve(el);
+ setTimeout(()=>{el.style.transitionDelay='';el.classList.add('done')},1200)}),{rootMargin:'0px 0px -12% 0px'});
+function reveal(root=document){
+ root.querySelectorAll('.rv:not(.on)').forEach(el=>{
+  const sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
+  if(sib.length>1&&!RM.matches)el.style.transitionDelay=stag[Math.min(sib.indexOf(el),stag.length-1)]+'ms';
+  revIO.observe(el);
+ });
+}
+
+/* =====================================================================
+   DRAWING (cakes, slices, toppings)
+   ===================================================================== */
+function dripPath(x,y,w,ry){
+ const cx=x+w/2,yc=X=>y+ry*Math.sqrt(Math.max(0,1-((X-cx)/(w/2))**2))+5;
+ const n=Math.max(5,Math.round(w/26)),s=w/n,L=[20,9,26,12,17,7,23,14,10,19];
+ let d=`M${x},${y} A${w/2},${ry} 0 0 1 ${x+w},${y} L${x+w},${yc(x+w)}`;
+ for(let i=0;i<n;i++){
+  const a=x+w-i*s,b=a-s,m=a-s/2,l=L[i%L.length]*(w/220+.4),ym=yc(m);
+  d+=` C${a-s*.2},${yc(a)} ${m+s*.28},${ym+l} ${m},${ym+l} C${m-s*.28},${ym+l} ${b+s*.2},${yc(b)} ${b},${yc(b)}`;
+ }
+ return d+' Z';
+}
+// strawberry like the one on the logo: soft, round, matte pink-red with pale seeds and sage leaves
+function strawberry(x,y,r){
+ const seeds=[[-.35,.05],[.1,-.1],[.38,.1],[-.12,.38],[.2,.5],[-.4,-.3],[.4,-.32],[0,.72]].map(([a,b])=>`<ellipse cx="${a*r}" cy="${b*r}" rx="${r*.06}" ry="${r*.09}" fill="#ffd9de"/>`).join('');
+ return `<g transform="translate(${x} ${y})"><path d="M0,${r*1.05} C${-r*1.2},${r*.5} ${-r*1.08},${-r*.72} 0,${-r*.6} C${r*1.08},${-r*.72} ${r*1.2},${r*.5} 0,${r*1.05}Z" fill="url(#gR)"/><ellipse cx="${-r*.4}" cy="${-r*.1}" rx="${r*.2}" ry="${r*.36}" fill="#fff" opacity=".35"/>${seeds}<path d="M0,${-r*.52} L${-r*.62},${-r*.78} L${-r*.22},${-r*.72} L${-r*.38},${-r*1.12} L0,${-r*.82} L${r*.38},${-r*1.12} L${r*.22},${-r*.72} L${r*.62},${-r*.78}Z" fill="#94bb8f" stroke="#94bb8f" stroke-width="${r*.12}" stroke-linejoin="round"/><path d="M0,${-r*.85} q${r*.05},${-r*.3} ${r*.25},${-r*.42}" stroke="#7aa575" stroke-width="${r*.12}" fill="none" stroke-linecap="round"/></g>`;
+}
+function blueberry(x,y,r){return `<g transform="translate(${x} ${y})"><ellipse cy="${r*.75}" rx="${r*.9}" ry="${r*.3}" fill="#1f3a63" opacity=".12"/><circle r="${r}" fill="url(#gB)"/><circle cx="${-r*.32}" cy="${-r*.36}" r="${r*.28}" fill="#fff" opacity=".4"/><path d="M${-r*.2},${-r*.75} l${r*.2},${r*.18} l${r*.2},${-r*.18}" stroke="#26346e" stroke-width="${r*.14}" fill="none" stroke-linecap="round"/></g>`}
+// whipped cream rosette, the base the strawberry sits on in the logo
+function swirl(x,y,r){
+ return `<g transform="translate(${x} ${y})"><ellipse cy="${r*.42}" rx="${r*1.15}" ry="${r*.4}" fill="#1f3a63" opacity=".1"/><ellipse cy="${r*.16}" rx="${r*1.1}" ry="${r*.5}" fill="#f3e7d1"/><ellipse rx="${r*1.04}" ry="${r*.46}" fill="#fffaf0"/><ellipse cy="${-r*.3}" rx="${r*.78}" ry="${r*.38}" fill="#fffdf8"/><ellipse cy="${-r*.58}" rx="${r*.46}" ry="${r*.26}" fill="#fff"/><path d="M${-r*.92},${r*.06} q${r*.92},${r*.38} ${r*1.8},${-r*.14} M${-r*.62},${-r*.28} q${r*.62},${r*.3} ${r*1.22},${-r*.08}" fill="none" stroke="#e6d4b3" stroke-width="${r*.08}" stroke-linecap="round"/></g>`;
+}
+function flower(x,y,r,c){
+ return `<g transform="translate(${x} ${y})"><ellipse cy="${r*.5}" rx="${r*.9}" ry="${r*.25}" fill="#1f3a63" opacity=".1"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="${-r*.55}" rx="${r*.44}" ry="${r*.62}" fill="${c}" stroke="#1f3a63" stroke-opacity=".08" transform="rotate(${a})"/><ellipse cx="${-r*.1}" cy="${-r*.75}" rx="${r*.12}" ry="${r*.22}" fill="#fff" opacity=".5" transform="rotate(${a})"/>`).join('')}<circle r="${r*.32}" fill="url(#gS)"/></g>`;
+}
+function cake(o){
+ const id='k'+(uid++),base=o.base||322,tiers=o.tiers,W=tiers[0].w;
+ let y=base,tops=[];
+ let out=`<defs>
+ <filter id="${id}bl" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="6"/></filter>
+ <linearGradient id="${id}sh" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset=".14" stop-color="#fff" stop-opacity=".12"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#1f3a63" stop-opacity=".12"/><stop offset="1" stop-color="#1f3a63" stop-opacity=".26"/></linearGradient>
+ <radialGradient id="${id}tp" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="${id}pl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#eee0c4"/></linearGradient>
+ </defs>`;
+ // ceramic stand with a ruffled rim and a flared foot, like the stands in the cake photos
+ const ruff=(rx,ry,cy,amp,n)=>{let d='';for(let k=0;k<=120;k++){const a=k/120*Math.PI*2,m=1+amp*Math.sin(a*n);d+=(k?'L':'M')+(200+Math.cos(a)*rx*m).toFixed(1)+','+(cy+Math.sin(a)*ry*m).toFixed(1)}return d+'Z'};
+ const pr=W/2+30;
+ out+=`<ellipse cx="200" cy="${base+66}" rx="${W*.46}" ry="10" fill="#1f3a63" opacity=".2" filter="url(#${id}bl)"/>
+ <path d="M${200-W*.27},${base+60} C${200-W*.2},${base+50} 191,${base+42} 192,${base+16} L208,${base+16} C209,${base+42} ${200+W*.2},${base+50} ${200+W*.27},${base+60}Z" fill="url(#${id}pl)"/>
+ <path d="M200,${base+60} L${200+W*.27},${base+60} C${200+W*.2},${base+50} 209,${base+42} 208,${base+16} L203,${base+16} C204,${base+40} ${200+W*.12},${base+52} 200,${base+60}Z" fill="#1f3a63" opacity=".06"/>
+ <ellipse cx="200" cy="${base+61}" rx="${W*.27}" ry="8" fill="#e6d5b3"/><ellipse cx="200" cy="${base+59}" rx="${W*.27}" ry="7" fill="#fffaf0"/>
+ <path d="${ruff(pr,17,base+13,.035,18)}" fill="#e3d1ad"/>
+ <path d="${ruff(pr,16,base+7,.035,18)}" fill="url(#${id}pl)"/>
+ <ellipse cx="200" cy="${base+6}" rx="${pr-12}" ry="11" fill="#fffdf8"/>
+ <ellipse cx="${200+W*.05}" cy="${base+5}" rx="${W/2+2}" ry="8" fill="#1f3a63" opacity=".16" filter="url(#${id}bl)"/>`;
+ tiers.forEach((t,i)=>{
+  const x=200-t.w/2,ry=Math.max(10,t.w*.08),top=y-t.h,c=t.body,pipe=mix(c,32);
+  const body=`M${x},${top} L${x},${y} A${t.w/2},${ry} 0 0 0 ${x+t.w},${y} L${x+t.w},${top} Z`;
+  out+=`<clipPath id="${id}c${i}"><path d="${body}"/></clipPath>
+  <path d="${body}" style="fill:${c}"/>
+  <g clip-path="url(#${id}c${i})">${[.28,.58,.84].map((f,q)=>`<path d="M${x-6},${top+t.h*f} q${t.w*.25},${q%2?-4:4} ${t.w*.5},0 t${t.w*.5+12},0" fill="none" stroke="#fff" stroke-width="${4+q*1.5}" stroke-linecap="round" stroke-opacity="${.28-q*.06}"/>`).join('')}
+  <rect x="${x}" y="${top-ry}" width="${t.w}" height="${t.h+ry*2+2}" fill="url(#${id}sh)"/></g>
+  <ellipse cx="200" cy="${top}" rx="${t.w/2}" ry="${ry}" style="fill:${mix(c,80)}"/>
+  <ellipse cx="200" cy="${top}" rx="${t.w/2}" ry="${ry}" fill="url(#${id}tp)"/>
+  <path d="M${x+5},${top+2} A${t.w/2-5},${ry-1.5} 0 0 0 ${x+t.w-5},${top+2}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/>`;
+  if(o.drip)out+=`<path d="${dripPath(x,top,t.w,ry)}" style="fill:${o.drip}"/><path d="${dripPath(x,top,t.w,ry)}" fill="url(#${id}sh)" opacity=".8"/><ellipse cx="${200-t.w*.18}" cy="${top-ry*.15}" rx="${t.w*.2}" ry="${ry*.38}" fill="#fff" opacity=".35"/>`;
+  // vintage piped garland across the side (skipped where the message sits)
+  if(!(o.msg&&i===0)){
+   const gy=top+t.h*(o.drip?.62:.42),ns=Math.max(3,Math.round(t.w/50)),sw=t.w/ns;
+   let g='';for(let k=0;k<ns;k++){const a=x+k*sw;g+=`M${a.toFixed(1)},${gy} Q${(a+sw/2).toFixed(1)},${gy+15} ${(a+sw).toFixed(1)},${gy}`}
+   out+=`<g clip-path="url(#${id}c${i})"><path d="${g}" fill="none" stroke="#1f3a63" stroke-opacity=".1" stroke-width="6" stroke-linecap="round" transform="translate(0 2)"/><path d="${g}" fill="none" style="stroke:${pipe}" stroke-width="5.5" stroke-linecap="round"/><path d="${g}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round" transform="translate(-1 -1.5)"/>${Array.from({length:ns+1},(_,k)=>`<circle cx="${x+k*sw}" cy="${gy}" r="5" style="fill:${pipe}"/><circle cx="${x+k*sw-1.6}" cy="${gy-1.8}" r="1.6" fill="#fff" opacity=".8"/>`).join('')}</g>`;
+  }
+  // shell border piped round the base
+  const nb=Math.round(t.w/13);
+  for(let k=0;k<=nb;k++){const bx=x+k*t.w/nb,by=y+ry*Math.sqrt(Math.max(0,1-((bx-200)/(t.w/2))**2))-1;
+   out+=`<ellipse cx="${bx}" cy="${by+4}" rx="7" ry="3" fill="#1f3a63" opacity=".1"/><path d="M${bx-7.5},${by+2} C${bx-7.5},${by-8} ${bx+7.5},${by-8} ${bx+7.5},${by+2} Q${bx},${by+5} ${bx-7.5},${by+2}Z" style="fill:${pipe}"/><path d="M${bx-3.5},${by-2.5} q3.5,-3 7,0" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.5" stroke-linecap="round"/><path d="M${bx},${by-5} v6" stroke="#1f3a63" stroke-opacity=".08" stroke-width="1.2"/>`}
+  if(o.gold&&i===0)out+=[[.18,.55],[.3,.75],[.74,.4],[.6,.68]].map(([a,b])=>`<path d="M${x+t.w*a},${top+t.h*b} l9,-5 l6,8 l-4,9 l-10,-3z" fill="#e8c068" stroke="#e8c068" stroke-width="2" stroke-linejoin="round"/><path d="M${x+t.w*a+9},${top+t.h*b-5} l6,8 l-4,9z" fill="#c4973e"/>`).join('');
+  if(o.sprinkles){const cs=['#bbdfff','#ffdda5','#f4c7cf','#2f6db5','#fff'];for(let k=0;k<Math.round(t.w/9);k++){const sx=x+12+((k*37)%(t.w-24)),sy=top+(o.drip?30:8)+((k*53)%Math.max(8,t.h-(o.drip?40:20)));out+=`<rect x="${sx}" y="${sy}" width="9" height="3.4" rx="1.7" fill="${cs[k%5]}" transform="rotate(${(k*47)%180} ${sx} ${sy})"/>`}}
+  tops.push({top,w:t.w,ry,x});
+  y=top;
+ });
+ const t=tops[tops.length-1];
+ if(o.msg){const b=tops[0],ty=b.top+tiers[0].h*.62;out+=`<text x="200" y="${ty}" text-anchor="middle" font-family="Bickham Script Pro,Pinyon Script,cursive" font-weight="400" font-size="${Math.min(38,tiers[0].w/(o.msg.length*.36+1))}" fill="${lum(tiers[0].body)>.55?'#2f6db5':'#fff'}" stroke="${lum(tiers[0].body)>.55?'#2f6db5':'#fff'}" stroke-width=".7" paint-order="stroke">${esc(o.msg)}</text>`}
+ // whipped cream rosettes round the top rim: the back half first, toppings in the middle, then the front half
+ const nr=Math.max(7,Math.round(t.w/24)),rr=Math.max(7,t.w*.042);
+ const ring=front=>Array.from({length:nr},(_,k)=>{const a=k/nr*Math.PI*2+.2,sy=Math.sin(a);if((sy>=0)!==front)return'';return swirl(200+Math.cos(a)*(t.w/2-rr*1.1),t.top+sy*(t.ry-2),rr)}).join('');
+ out+=ring(false);
+ if(o.berries){
+  const r=Math.max(12,t.w*.08),b=Math.max(6,t.w*.04),bb=[[-.26,-.25],[.24,-.2],[-.22,.25],[.08,.4],[.27,.18],[-.05,-.4]];
+  out+=bb.filter(([,v])=>v<0).map(([u,v])=>blueberry(200+u*t.w,t.top+v*t.ry,b)).join('');
+  out+=swirl(200,t.top-1,r*1.15)+strawberry(200,t.top-r*1.1,r);
+  out+=bb.filter(([,v])=>v>=0).map(([u,v])=>blueberry(200+u*t.w,t.top+v*t.ry,b)).join('');
+ }
+ if(o.flowers)out+=[[-.22,-.1,'#fff'],[.05,-.3,'#bbdfff'],[.24,.05,'#fff'],[-.02,.3,'#ffdda5']].map(([a,b,c])=>flower(200+a*t.w,t.top+b*t.ry*1.6,Math.max(11,t.w*.08),c)).join('');
+ if(o.sprinkles)out+=Array.from({length:14},(_,k)=>{const a=(k*2.4),r=(k%5)/5,sx=200+Math.cos(a)*r*t.w*.36,sy=t.top+Math.sin(a)*r*t.ry*.8;return`<rect x="${sx}" y="${sy}" width="8" height="3.2" rx="1.6" fill="${['#bbdfff','#ffdda5','#f4c7cf','#2f6db5'][k%4]}" transform="rotate(${k*41} ${sx} ${sy})"/>`}).join('');
+ out+=ring(true);
+ return out;
+}
+// the inside: a soft wedge with rounded edges, the chosen layers in the cut face and a cream rosette on top
+function slice(layers,frost){
+ const id='s'+(uid++),top=48,h=78,x0=38,w=106,dx=30,dy=24,lh=(h-14)/layers.length,side=mix(frost,80,'#1f3a63'),lid=mix(frost,84);
+ let s=`<defs><filter id="${id}bl" x="-50%" y="-200%" width="200%" height="500%"><feGaussianBlur stdDeviation="4"/></filter>
+ <linearGradient id="${id}sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1f3a63" stop-opacity=".1"/></linearGradient>
+ <clipPath id="${id}cl"><rect x="${x0+6}" y="${top+8}" width="${w-12}" height="${h-14}" rx="5"/></clipPath></defs>
+ <ellipse cx="100" cy="${top+h+15}" rx="80" ry="8" fill="#1f3a63" opacity=".2" filter="url(#${id}bl)"/>
+ <ellipse cx="100" cy="${top+h+9}" rx="86" ry="13" fill="#e6d5b3"/><ellipse cx="100" cy="${top+h+6}" rx="86" ry="12" fill="#fffaf0"/>`;
+ s+=`<path d="M${x0+w},${top} L${x0+w-dx},${top-dy} L${x0+w-dx},${top+h-dy} L${x0+w},${top+h}Z" style="fill:${side};stroke:${side}" stroke-width="9" stroke-linejoin="round"/>`;
+ s+=`<rect x="${x0}" y="${top}" width="${w}" height="${h}" rx="11" style="fill:${frost}"/>`;
+ s+=`<g clip-path="url(#${id}cl)">${layers.map((c,i)=>`<rect x="${x0+6}" y="${top+8+i*lh}" width="${w-12}" height="${lh+.6}" style="fill:${c}"/>`+(i%2?'':Array.from({length:9},(_,k)=>`<circle cx="${x0+12+((k*29+i*11)%(w-24))}" cy="${top+10+i*lh+((k*7+i*3)%Math.max(3,lh-4))}" r="${.9+(k%3)*.4}" fill="#1f3a63" opacity=".14"/>`).join(''))).join('')}<rect x="${x0}" y="${top}" width="${w}" height="${h}" fill="url(#${id}sh)"/></g>`;
+ s+=`<path d="M${x0},${top} L${x0+w},${top} L${x0+w-dx},${top-dy}Z" style="fill:${lid};stroke:${lid}" stroke-width="9" stroke-linejoin="round"/>`;
+ s+=`<path d="M${x0+4},${top-3} L${x0+w-4},${top-3}" stroke="#fff" stroke-opacity=".65" stroke-width="2.4" stroke-linecap="round"/>`;
+ s+=swirl(x0+w-34,top-8,9);
+ return s;
+}
+
+/* ---------- ribbon ---------- */
+const flavTwo=['Baked to order','Never frozen','Real butter','Free-range eggs','Small batches','Hand-frosted'];
+const flav=['Blueberry & vanilla','Strawberry & cream','Midnight chocolate','Lemon & elderflower','Pistachio & cherry','Red velvet','Salted caramel'];
+const icons=['swirl','blue','mac','star','egg','swirl','mac'];
+const run=flav.map((f,i)=>`${esc(f)}<svg viewBox="0 0 64 64"><use href="#d-${icons[i]}"/></svg>`).join('');
+const run2=flavTwo.map((f,i)=>`${esc(f)}<svg viewBox="0 0 64 64"><use href="#d-${['star','blue','swirl'][i%3]}"/></svg>`).join('');
+const tracks=document.querySelectorAll('.track');
+tracks[0].innerHTML=`<span>${run}</span><span>${run}</span>`;tracks[1].innerHTML=`<span>${run2}</span><span>${run2}</span>`;
+
+/* ---------- menu ---------- */
+const V='#f6dca8',C='#4a241c';
+// Photographs share the hero film's world: pastel blue kitchen, cream counter, soft daylight.
+const menu=[
+ {n:'Blueberry & vanilla bean',d:'Vanilla bean sponge, blueberry compote and blue creame buttercream piped in vintage frills.',p:64,s:'8–10',t:'Fruit',img:'blueberry',g:'Vegan option'},
+ {n:'Strawberry & cream',d:'Strawberry sponge layered with whipped vanilla cream and topped with fresh strawberries.',p:62,s:'8–10',t:'Fruit',img:'strawberry'},
+ {n:'Midnight chocolate',d:'Dark chocolate sponge, salted caramel and a glossy ganache drip.',p:58,s:'8–10',t:'Chocolate',img:'chocolate',g:'Gluten-free option'},
+ {n:'Lemon & elderflower',d:'Lemon sponge soaked in elderflower syrup, lemon curd and vanilla buttercream.',p:56,s:'8–10',t:'Fruit',img:'lemon',g:'Egg-free option'},
+ {n:'Pistachio & cherry',d:'Pistachio sponge, sour cherry compote and pistachio buttercream.',p:66,s:'8–10',t:'Classic',img:'pistachio'},
+ {n:'Classic red velvet',d:'Buttermilk red velvet with tangy cream cheese frosting and fresh raspberries.',p:58,s:'8–10',t:'Classic',img:'redvelvet'}
+];
+const classes=[
+ {n:'Buttercream basics',d:'9',m:'Jan',w:'Sat 9 Jan 2027 · 10am',h:'3 hours',p:85,left:5,pts:['Swiss meringue buttercream','Crumb coat and smooth sides','Five essential piping tips']},
+ {n:'Drip cakes & piping',d:'23',m:'Jan',w:'Sat 23 Jan 2027 · 10am',h:'4 hours',p:110,left:2,pts:['Ganache ratios for the perfect drip','Rosettes, shells and ruffles','Decorate a 6-inch cake to take home']},
+ {n:'Two-tier stacking',d:'7',m:'Feb',w:'Sun 7 Feb 2027 · 9am',h:'5 hours',p:150,left:7,pts:['Doweling and support boards','Sharp edges with acetate','Sugar flowers and finishing']}
+];
+let filter='All';
+const cats=['All','Chocolate','Fruit','Classic'];
+$('#chips').innerHTML=cats.map(c=>`<button class="chip" type="button" aria-pressed="${c===filter}" data-f="${c}">${c}</button>`).join('');
+$('#chips-copy').innerHTML=cats.map(c=>`<span class="chip">${c}</span>`).join('');
+// Clip the active-styled copy to the selected chip; the clip-path transition does the move.
+function clipChips(instant){
+ const b=$(`#chips [data-f="${filter}"]`),box=$('#chips'),cp=$('#chips-copy');
+ // offsets measured against the row itself, which the copy overlays exactly (inset:6px = the pill padding)
+ const t=b.offsetTop-box.offsetTop,l=b.offsetLeft-box.offsetLeft,r=box.offsetWidth-l-b.offsetWidth,bt=box.offsetHeight-t-b.offsetHeight;
+ if(instant)cp.style.transition='none';
+ cp.style.clipPath=`inset(${t}px ${r}px ${bt}px ${l}px round 999px)`;
+ if(instant){cp.offsetWidth;cp.style.transition=''}
+}
+new ResizeObserver(()=>clipChips(true)).observe($('#chips'));
+// Filtering is occasional and changes what's shown, so cards stagger in: short, non-uniform gaps.
+const gaps=[0,40,70,95,115,130];
+function drawMenu(animate){
+ // card tints alternate the two reference swatches, so the grid reads as one palette
+ $('#menu').innerHTML=menu.map((m,i)=>[m,i]).filter(([m])=>filter==='All'||m.t===filter).map(([m,i])=>`<article class="cake lift">
+  <figure class="ph" data-sw="NO. ${String(i+1).padStart(2,'0')}"><img src="img/cakes/${m.img}.jpg" width="1376" height="768" alt="${m.n} cake on a cake stand in a pastel kitchen" loading="${i<3?'eager':'lazy'}" decoding="async">${m.g?`<span class="diet">${m.g}</span>`:''}</figure>
+  <div class="body"><h3>${m.n}</h3><p>${m.d}</p>
+  <div class="row"><span class="price">$${m.p} <small>· serves ${m.s}</small></span><button class="link add" type="button" data-order="${m.n}"><span>Order this</span><i aria-hidden="true"></i></button></div></div>
+ </article>`).join('');
+ if(!animate)return;
+ [...$('#menu').children].forEach((el,i)=>el.animate(
+  RM.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(12px) scale(.98)'},{opacity:1,transform:'none'}],
+  {duration:RM.matches?200:320,delay:RM.matches?0:gaps[Math.min(i,gaps.length-1)],easing:EO,fill:'backwards'}));
+}
+$('#chips').addEventListener('click',e=>{
+ const b=e.target.closest('[data-f]');
+ if(!b||b.dataset.f===filter)return;
+ filter=b.dataset.f;
+ for(const c of $('#chips').children)c.setAttribute('aria-pressed',c===b);
+ clipChips();drawMenu(true);
+});
+drawMenu(false);
+
+$('#class-list').innerHTML=classes.map(c=>`<button type="button" data-order="Class: ${c.n} (${c.w})"><span class="cal"><b>${c.d}</b><span>${c.m}</span></span><span><strong>${c.n}</strong><small>${c.h} · $${c.p}</small><small>${c.left} of 8 places left</small></span></button>`).join('');
+
+/* ---------- the art of baking ----------
+   The ingredients orbit the cake slowly (constant motion, linear). Drag the turntable to spin them;
+   let go and they coast back to their idle pace. Choosing a cake kicks the turntable round once,
+   crossfades the photo, and brings in the new ingredients and steps with a short, uneven stagger. */
+const craft=[
+ {short:'Blueberry',n:'Blueberry & vanilla bean',img:'blueberry',note:'Vanilla bean sponge, blueberry compote and blue creame buttercream in vintage frills.',
+  ing:[['Madagascar vanilla','#f6dca8'],['Wild blueberries','#5b6fb5'],['Cultured butter','#ffe7a3'],['Free-range eggs','#ffc66b'],['Swiss meringue','#fffaf0']],
+  steps:[['Steep the vanilla','Split pods rest in warm milk overnight, so the sponge tastes of real vanilla.','12 h'],['Bake low and slow','Three thin sponges at 160°C for an even, tender crumb.','42 min'],['Cook the compote','Blueberries simmered with lemon until jammy, then cooled.','25 min'],['Pipe the frills','Blue creame buttercream, piped by hand shell by shell.','1 h']],
+  stats:[['3','Sponge layers'],['16 h','Start to finish'],['64','Hand-piped shells']]},
+ {short:'Chocolate',n:'Midnight chocolate',img:'chocolate',note:'Dark chocolate sponge, salted caramel and a glossy ganache drip.',
+  ing:[['70% dark chocolate','#4a241c'],['Salted caramel','#c8873a'],['Dutch cocoa','#6b3a2c'],['Buttermilk','#fff4e8'],['Sea salt flakes','#e9eef5']],
+  steps:[['Bloom the cocoa','Cocoa whisked into hot coffee to wake up its flavour.','10 min'],['Bake the sponges','Two dark sponges at 170°C, cooled on the rack overnight.','38 min'],['Make the caramel','Sugar taken to deep amber, finished with butter and salt.','15 min'],['Pour the drip','Ganache cooled to 32°C, so every drip stops halfway down.','20 min']],
+  stats:[['2','Sponge layers'],['32°C','Drip temperature'],['14 h','Start to finish']]},
+ {short:'Lemon',n:'Lemon & elderflower',img:'lemon',note:'Lemon sponge soaked in elderflower syrup, lemon curd and vanilla buttercream.',
+  ing:[['Amalfi lemons','#f7e27a'],['Elderflower syrup','#f3f0d8'],['Lemon curd','#f2c94c'],['Almond flour','#e8cfa6'],['Vanilla buttercream','#fff8ee']],
+  steps:[['Zest by hand','Lemon zest rubbed into sugar until it smells like summer.','15 min'],['Bake and soak','Warm sponges brushed with elderflower syrup as they cool.','35 min'],['Set the curd','Lemon curd cooked gently, then chilled so it spreads clean.','4 h'],['Finish with flowers','Smooth vanilla buttercream and fresh edible flowers.','40 min']],
+  stats:[['3','Sponge layers'],['4','Lemons per cake'],['8 h','Start to finish']]},
+ {short:'Pistachio',n:'Pistachio & cherry',img:'pistachio',note:'Pistachio sponge, sour cherry compote and pistachio buttercream.',
+  ing:[['Sicilian pistachios','#a9c97a'],['Sour cherries','#a3243b'],['White chocolate','#fffaf0'],['Brown butter','#d19a4a'],['Pistachio cream','#c6e0a0']],
+  steps:[['Roast and grind','Pistachios roasted lightly, then ground into a fresh paste.','30 min'],['Bake the sponges','Pistachio sponges with brown butter at 165°C.','40 min'],['Cook the cherries','Sour cherries reduced into a sharp compote.','20 min'],['Layer and pipe','Pistachio buttercream, cherries and white chocolate curls.','50 min']],
+  stats:[['3','Sponge layers'],['300 g','Pistachios per cake'],['6 h','Start to finish']]}
+];
+{
+ const turn=$('#turn'),orbit=$('#orbit'),tabs=$('#cr-tabs'),img=$('#cr-img'),old=img.nextElementSibling;
+ const STAG=[0,45,80,110,135,155];
+ // every recipe runs prep → bake → filling → finish, so each step gets the same small drawing
+ const STEP_IC=['<path d="M3 11h18a9 9 0 0 1-18 0z"/><path d="M14 11l5-8M17.5 2.5l2.5 1.6"/>','<rect x="3" y="4" width="18" height="16" rx="3"/><rect x="6.5" y="9.5" width="11" height="7" rx="1.5"/><path d="M7 6.8h.01M10 6.8h.01"/>','<path d="M4 9h16v6.5A4.5 4.5 0 0 1 15.5 20h-7A4.5 4.5 0 0 1 4 15.5z"/><path d="M2 9h20M9 5.5c.4-1.4 1.5-2 3-2s2.6.6 3 2"/>','<path d="M20 4 10 8l-4 10 10-4z"/><path d="M6 18l-3 3M13.5 6.5l4 4"/>'];
+ let ci=0,ang=-90,vel=0,size=0,chips=[],dims=[],drag=null,raf=0,last=0,visible=false,tok=0;
+ const idle=()=>RM.matches?0:7; // degrees per second
+ tabs.innerHTML=craft.map((c,i)=>`<button role="tab" type="button" id="crt-${i}" aria-selected="${i===0}" aria-controls="cr-panel" tabindex="${i?-1:0}"><img src="img/cakes/${c.img}.jpg" width="34" height="34" alt="" loading="lazy" decoding="async">${c.short}</button>`).join('');
+ craft.forEach(c=>{const im=new Image();im.src=`img/cakes/${c.img}.jpg`});
+ function place(){
+  const n=chips.length,R=size*.44,hs=size/2;
+  chips.forEach((li,i)=>{
+   const a=(ang+i*360/n)*Math.PI/180,[w,hh]=dims[i];
+   // an ellipse, kept inside the turntable's square so nothing pokes past the column
+   const x=Math.max(-hs+w/2,Math.min(hs-w/2,Math.cos(a)*R)),y=Math.max(-hs+hh/2,Math.min(hs-hh/2,Math.sin(a)*R*.9));
+   li.style.transform=`translate(${(x-w/2).toFixed(1)}px,${(y-hh/2).toFixed(1)}px)`;
+  });
+ }
+ function chipsIn(animate){
+  orbit.innerHTML=craft[ci].ing.map(([t,c])=>`<li><span class="ing"><i style="--c:${c}"></i>${t}</span></li>`).join('');
+  chips=[...orbit.children];dims=chips.map(li=>[li.offsetWidth,li.offsetHeight]);place();
+  if(animate)chips.forEach((li,i)=>li.firstChild.animate(RM.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'none'}],
+   {duration:RM.matches?200:460,delay:RM.matches?0:STAG[i],easing:'cubic-bezier(.34,1.45,.64,1)',fill:'backwards'}));
+ }
+ function panel(animate){
+  const c=craft[ci];
+  $('#cr-name').textContent=c.n;
+  $('#cr-steps').innerHTML=c.steps.map(([t,d,tm],i)=>`<li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24">${STEP_IC[i]}</svg></span><b>${t}</b><time>${tm}</time></li>`).join('');
+  $('#cr-stats').innerHTML=c.stats.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  if(!animate)return;
+  [...$('#cr-steps').children,...$('#cr-stats').children].forEach((el,i)=>el.animate(
+   RM.matches?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
+   {duration:RM.matches?200:340,delay:RM.matches?0:[0,40,75,105,130,150,165][Math.min(i,6)],easing:EO,fill:'backwards'}));
+ }
+ function choose(i,focus){
+  if(i===ci)return;
+  ci=i;const c=craft[i],t=++tok;
+  [...tabs.children].forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});
+  $('#cr-panel').setAttribute('aria-labelledby','crt-'+i);
+  if(focus)tabs.children[i].focus();
+  // photo: the old one stays on top and fades once the new one is decoded
+  old.src=img.currentSrc||img.src;old.style.opacity=1;img.src=`img/cakes/${c.img}.jpg`;
+  (img.decode?img.decode():Promise.resolve()).catch(()=>{}).then(()=>{
+   if(t!==tok)return;
+   old.animate([{opacity:1},{opacity:0}],{duration:300,easing:EO,fill:'forwards'}).onfinish=()=>{old.style.opacity=0};
+   if(!RM.matches)img.animate([{transform:'scale(.88) rotate(-14deg)'},{transform:'none'}],{duration:620,easing:EO});
+  });
+  // the outgoing ingredients drop away quickly, then the new ones pop in as the turntable kicks round
+  const leaving=chips.map(li=>li.firstChild.animate([{opacity:1},{opacity:0,transform:'scale(.8)'}],{duration:140,easing:'ease-out',fill:'forwards'}));
+  Promise.all(leaving.map(a=>a.finished)).catch(()=>{}).then(()=>{if(t===tok)chipsIn(true)});
+  if(!RM.matches)vel+=260;
+  panel(true);
+ }
+ tabs.addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)choose([...tabs.children].indexOf(b))});
+ tabs.addEventListener('keydown',e=>{
+  const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(e.key==='Home'||e.key==='End'){e.preventDefault();choose(e.key==='Home'?0:craft.length-1,true);return}
+  if(!k)return;e.preventDefault();choose((ci+k+craft.length)%craft.length,true);
+ });
+ // drag to spin: the turntable follows the pointer's angle around its centre, then coasts
+ const angleAt=e=>{const r=turn.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+ turn.addEventListener('pointerdown',e=>{if(drag)return;drag={id:e.pointerId,a:angleAt(e),t:performance.now()};vel=0;turn.setPointerCapture(e.pointerId);turn.classList.add('grab');loop()});
+ turn.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  const a=angleAt(e),now=performance.now();let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;
+  ang+=d;vel=vel*.6+(d/Math.max(8,now-drag.t)*1000)*.4;drag.a=a;drag.t=now;place();
+ });
+ const release=e=>{if(!drag||e.pointerId!==drag.id)return;drag=null;turn.classList.remove('grab');vel=Math.max(-900,Math.min(900,vel));loop()};
+ turn.addEventListener('pointerup',release);turn.addEventListener('pointercancel',release);
+ function tick(t){
+  raf=0;const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+  if(!drag){vel+=(idle()-vel)*Math.min(1,dt*1.6);ang+=vel*dt;place()}
+  if(visible&&(idle()||Math.abs(vel-idle())>.5||drag))loop();else last=0;
+ }
+ function loop(){if(!raf)raf=requestAnimationFrame(tick)}
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)loop()}).observe(turn);
+ const measure=()=>{size=turn.clientWidth;dims=chips.map(li=>[li.offsetWidth,li.offsetHeight]);place()};
+ new ResizeObserver(measure).observe(turn);
+ chipsIn(false);panel(false);measure();
+}
+
+/* ---------- builder ---------- */
+const groups=[
+ {k:'size',t:'Size',o:[
+  {v:'6-inch',p:48,sv:'8–10',tiers:[{w:160,h:96}]},
+  {v:'8-inch',p:72,sv:'14–18',tiers:[{w:210,h:104}]},
+  {v:'10-inch',p:98,sv:'24–30',tiers:[{w:262,h:108}]},
+  {v:'Two-tier',p:165,sv:'35–40',tiers:[{w:250,h:96},{w:166,h:86}]}]},
+ {k:'sponge',t:'Sponge',o:[{v:'Vanilla bean',c:'#f6dca8'},{v:'Dark chocolate',c:'#4a241c'},{v:'Red velvet',c:'#a3243b',p:6},{v:'Lemon',c:'#f7e27a'},{v:'Carrot & spice',c:'#c8834a',p:4}]},
+ {k:'filling',t:'Filling',o:[{v:'Raspberry jam',c:'#c2185b'},{v:'Salted caramel',c:'#c8873a',p:5},{v:'Chocolate ganache',c:'#2e1511',p:5},{v:'Lemon curd',c:'#f2c94c'},{v:'Cream cheese',c:'#fff4e8'}]},
+ {k:'finish',t:'Buttercream',o:[{v:'Blue creame',c:'#bbdfff'},{v:'Vanilla satin',c:'#ffdda5'},{v:'Vanilla white',c:'#fff8ee'},{v:'Strawberry',c:'#f4c7cf',p:4},{v:'Chocolate',c:'#6b3a2c'},{v:'Pistachio',c:'#c6e0a0',p:6}]},
+ {k:'drip',t:'Drip',o:[{v:'No drip',c:''},{v:'Chocolate',c:'#3b1f1a',p:4},{v:'Raspberry',c:'#c2185b',p:4},{v:'White chocolate',c:'#fffaf0',p:4},{v:'Caramel',c:'#d19a4a',p:4}]},
+ {k:'top',t:'Topping',o:[{v:'Fresh berries',p:8},{v:'Sugar flowers',p:12},{v:'Sprinkles'},{v:'Gold leaf',p:10}]}
+];
+const pick={size:'8-inch',sponge:'Vanilla bean',filling:'Raspberry jam',finish:'Blue creame',drip:'White chocolate',top:'Fresh berries'};
+$('#opts').innerHTML=groups.map(g=>`<fieldset><legend>${g.t}</legend><div class="seg">${g.o.map((o,i)=>`<label><input type="radio" name="${g.k}" id="${g.k}-${i}" value="${o.v}" ${pick[g.k]===o.v?'checked':''}><span>${o.c?`<i style="--c:${o.c}"></i>`:''}${o.v}${o.p&&g.k!=='size'?` <small>+$${o.p}</small>`:''}</span></label>`).join('')}</div></fieldset>`).join('');
+const get=k=>groups.find(g=>g.k===k).o.find(o=>o.v===pick[k]);
+let summary='',price=0;
+// Crossfade: the previous drawing sits on top and fades out (220ms, opacity only). Running fades are
+// cancelled first, so rapid clicks retarget instead of stacking.
+const fades=new Map();
+function swap(svg,html,animate,popIn){
+ const old=svg.nextElementSibling;
+ fades.get(svg)?.forEach(a=>a.cancel());
+ if(animate)old.innerHTML=svg.innerHTML;
+ svg.innerHTML=html;
+ if(!animate)return;
+ const a=[old.animate([{opacity:1},{opacity:0}],{duration:220,easing:EO,fill:'forwards'})];
+ if(popIn&&!RM.matches)a.push(svg.animate([{transform:'scale(.97)'},{transform:'none'}],{duration:260,easing:EO}));
+ fades.set(svg,a);
+}
+let lastSize=pick.size;
+function build(animate){
+ const sz=get('size'),sp=get('sponge'),fi=get('filling'),fn=get('finish'),dr=get('drip'),tp=get('top'),msg=$('#msg').value.trim();
+ price=['size','sponge','filling','finish','drip','top'].reduce((a,k)=>a+(get(k).p||0),0);
+ const resized=sz.v!==lastSize;lastSize=sz.v;
+ swap($('#b-cake'),cake({tiers:sz.tiers.map(t=>({...t,body:fn.c})),drip:dr.c,berries:tp.v==='Fresh berries',flowers:tp.v==='Sugar flowers',sprinkles:tp.v==='Sprinkles',gold:tp.v==='Gold leaf',msg,base:sz.tiers.length>1?312:300}),animate,resized);
+ swap($('#b-slice'),slice([sp.c,fi.c,sp.c,fi.c,sp.c],fn.c),animate);
+ const pf=$('#price');
+ if(pf.update)pf.update(price);else pf.textContent='$'+price;
+ $('#serves').textContent='Serves '+sz.sv;
+ summary=`${sz.v} ${sp.v.toLowerCase()} sponge, ${fi.v.toLowerCase()} filling, ${fn.v.toLowerCase()} buttercream, ${dr.v==='No drip'?'no drip':dr.v.toLowerCase()+' drip'}, ${tp.v.toLowerCase()}`+(msg?`, message “${msg}”`:'');
+ $('#summary').textContent=summary[0].toUpperCase()+summary.slice(1)+'.';
+}
+$('#opts').addEventListener('change',e=>{pick[e.target.name]=e.target.value;build(true)});
+// Typing fires on every keystroke: no animation, the cake just updates.
+$('#msg').addEventListener('input',()=>build(false));
+build(false);
+window.rosettePrice=()=>price;
+
+// The preview tilts toward the cursor like a turntable: a small spring in rAF writing transform straight
+// onto the element, stopping once settled. Decorative, so mouse only and never with reduced motion.
+if(FINE.matches&&!RM.matches){
+ const el=$('#pics'),host=$('.preview');
+ let tx=0,ty=0,x=0,y=0,vx=0,vy=0,id=0,r=null;
+ const step=()=>{
+  vx=(vx+(tx-x)*.07)*.78;vy=(vy+(ty-y)*.07)*.78;x+=vx;y+=vy;
+  el.style.transform=`perspective(900px) rotateY(${(x*10).toFixed(2)}deg) rotateX(${(-y*8).toFixed(2)}deg)`;
+  id=Math.abs(vx)+Math.abs(vy)+Math.abs(tx-x)+Math.abs(ty-y)>.002?requestAnimationFrame(step):0;
+ };
+ host.addEventListener('pointermove',e=>{r??=host.getBoundingClientRect();tx=clamp((e.clientX-r.left)/r.width-.5,-.5,.5);ty=clamp((e.clientY-r.top)/r.height-.5,-.5,.5);id||=requestAnimationFrame(step)});
+ host.addEventListener('pointerleave',()=>{tx=ty=0;r=null;id||=requestAnimationFrame(step)});
+ addEventListener('scroll',()=>{r=null},{passive:true});
+}
+
+/* ---------- order form ---------- */
+const sel=$('#f-item');
+const items=['Custom cake (from the designer)',...menu.map(m=>m.n),...classes.map(c=>`Class: ${c.n} (${c.w})`),'Something else'];
+sel.innerHTML=items.map(i=>`<option>${esc(i)}</option>`).join('');
+const d=new Date();d.setDate(d.getDate()+3);
+$('#f-date').min=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+$('#yr').textContent=new Date().getFullYear();
+function goOrder(item,notes){
+ sel.value=item;if(notes!==undefined)$('#f-notes').value=notes;
+ $('#order').scrollIntoView();
+ // State indication: a ring around the prefilled field fades in and out (opacity + scale only).
+ setTimeout(()=>{
+  $('#f-name').focus({preventScroll:true});
+  $('#ring').animate(RM.matches?[{opacity:0},{opacity:1,offset:.3},{opacity:0}]:[{opacity:0,transform:'scale(.98)'},{opacity:1,transform:'scale(1)',offset:.3},{opacity:0,transform:'scale(1.02)'}],{duration:1100,easing:'ease'});
+ },RM.matches?0:450);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-order]');if(b)goOrder(b.dataset.order)});
+$('#request').addEventListener('click',()=>goOrder(items[0],`${summary[0].toUpperCase()+summary.slice(1)}. Estimated $${price}.`));
+
+/* ---------- toasts (Sonner principles, no React needed) ---------- */
+function toast(title,body){
+ const box=$('#toaster'),el=document.createElement('div');
+ el.className='toast';el.setAttribute('role','status');
+ el.innerHTML='<div><b></b><p></p></div><button type="button" aria-label="Dismiss">×</button>';
+ el.querySelector('b').textContent=title;el.querySelector('p').textContent=body;
+ while(box.children.length>=3)box.firstElementChild.remove();
+ box.append(el);
+ let left=5000,start=Date.now(),timer;
+ const close=()=>{clearTimeout(timer);el.dataset.leaving='';setTimeout(()=>el.remove(),400)};
+ const go=()=>{clearTimeout(timer);start=Date.now();timer=setTimeout(close,left)};
+ const pause=()=>{clearTimeout(timer);left-=Date.now()-start};
+ // Edge cases users never notice: pause while hovered or while the tab is hidden.
+ el.addEventListener('pointerenter',pause);el.addEventListener('pointerleave',go);
+ const vis=()=>{if(!el.isConnected)return document.removeEventListener('visibilitychange',vis);document.hidden?pause():go()};
+ document.addEventListener('visibilitychange',vis);
+ el.querySelector('button').addEventListener('click',close);
+ go();
+}
+// Delight, reserved for a rare moment: a request sent. A handful of sprinkles burst from the button.
+function sprinkles(from){
+ if(RM.matches)return;
+ const r=from.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,cs=['#bbdfff','#ffdda5','#f2b25f','#2f6db5','#ffffff'];
+ for(let i=0;i<18;i++){
+  const s=document.createElement('i');s.className='burst';s.style.left=cx+'px';s.style.top=cy+'px';s.style.background=cs[i%5];
+  document.body.append(s);
+  const a=(i/18)*Math.PI*2+(i%3)*.2,dist=70+((i*37)%60),rot=(i*73)%360;
+  s.animate([{transform:'translate(-50%,-50%) rotate(0deg) scale(.9)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*dist}px),calc(-50% + ${Math.sin(a)*dist-30}px)) rotate(${rot}deg) scale(1)`,opacity:0}],{duration:700+((i*29)%200),easing:EO}).onfinish=()=>s.remove();
+ }
+}
+
+$('#form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=e.target,out=$('#sent');
+ const bad=[...f.querySelectorAll('[required]')].find(i=>!i.value||!i.checkValidity());
+ if(bad){out.style.display='block';out.textContent='Please add your '+(bad.closest('label').firstChild.textContent.trim().toLowerCase())+'.';bad.focus();return}
+ out.style.display='none';
+ // Connect this to your backend or form service to deliver requests.
+ toast(`Thanks, ${$('#f-name').value.trim()}!`,`Your request for “${sel.value}” on ${$('#f-date').value} is ready. In this preview nothing is sent.`);
+ sprinkles($('#send'));
+ f.reset();
+});
+
+// hand-drawn vanilla underline under every italic accent word
+reveal();
+}
+</script>
+<script type="module">
+// NumberFlow (from Emil's curated list) animates the price digit by digit. Pinned version; the page works without it.
+import('https://cdn.jsdelivr.net/npm/number-flow@0.6.2/+esm').then(()=>{
+ const p=document.getElementById('price');
+ p.format={style:'currency',currency:'USD',maximumFractionDigits:0};
+ p.update(window.rosettePrice?.()??0);
+}).catch(()=>{});
+</script>
+<div id="cursor-root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@11.11.17/dist/framer-motion.js"></script>
+<script>
+/* =====================================================================
+   CAKE CURSOR (React + Framer Motion)
+   The pointer is a little glazed donut that leans into the direction you move.
+   Over anything you can click, blue glaze pours along its bottom edge and drips (springing in from the top,
+   after React Bits' TargetCursor's snap-to-target idea), and the donut takes a bite.
+   A click scatters a few sprinkles. Primary buttons lean toward the pointer (after React Bits' Magnet).
+   Pointer positions live in motion values, so moving the mouse never re-renders React.
+   ===================================================================== */
+{
+const fine=matchMedia('(hover:hover) and (pointer:fine)'),RMc=matchMedia('(prefers-reduced-motion: reduce)');
+if(fine.matches&&window.React&&window.ReactDOM&&window.Motion){
+ const {createElement:h,useEffect,useRef,useState}=React;
+ const {motion,AnimatePresence,useMotionValue,useSpring,useTransform,useVelocity,animate,motionValue}=Motion;
+ const SEL='a[href],button,summary,input:not([type=hidden]),select,textarea,.cake,.steps li,[data-cursor]';
+ const TEXT='input:not([type=radio]):not([type=checkbox]),textarea,select';
+ const PAD=7,SPRING={stiffness:480,damping:36,mass:.6};
+ const SPRINK=['#bbdfff','#ffdda5','#f4c7cf','#2f6db5','#c6e0a0','#fff1d9'];
+
+ // Magnet: primary buttons drift toward the pointer by 1/6 of its offset, inside a 36px halo.
+ // Written to the CSS `translate` property so it never fights the buttons' own press scale.
+ const mags=new Map(),near=new Set();
+ const magIO=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?near.add(e.target):near.delete(e.target)));
+ document.querySelectorAll('.btn').forEach(el=>magIO.observe(el));
+ function magnet(px,py){
+  if(RMc.matches)return;
+  for(const el of near){
+   let m=mags.get(el);
+   if(!m){m={x:motionValue(0),y:motionValue(0),tx:0,ty:0};const w=()=>{el.style.translate=`${m.x.get().toFixed(2)}px ${m.y.get().toFixed(2)}px`};m.x.on('change',w);m.y.on('change',w);mags.set(el,m)}
+   const r=el.getBoundingClientRect(),cx=r.left+r.width/2-m.x.get(),cy=r.top+r.height/2-m.y.get();
+   const dx=px-cx,dy=py-cy,inside=Math.abs(dx)<r.width/2+36&&Math.abs(dy)<r.height/2+36;
+   const tx=inside?dx/6:0,ty=inside?dy/6:0;
+   if(tx!==m.tx||ty!==m.ty){m.tx=tx;m.ty=ty;
+    const o=inside?{type:'spring',stiffness:300,damping:20,mass:.4}:{type:'spring',stiffness:200,damping:18};
+    animate(m.x,tx,o);animate(m.y,ty,o)}
+  }
+ }
+
+ // the donut: blue creame glaze, sprinkles and a small happy face; the hole sits on the hotspot.
+ // On anything clickable it takes a bite (three circles masked out of its top-right edge).
+ const SPR=[[9,12,-30,'#ffdda5'],[22,10,40,'#f4c7cf'],[25,19,-10,'#fff'],[7,20,60,'#2f6db5'],[15,7,80,'#c6e0a0'],[19,25,-50,'#ffdda5']];
+ const BITE=[[29,5,5],[31.5,11.5,4],[23.5,1.5,4]];
+ const Donut=({bite})=>h('svg',{viewBox:'0 0 32 32',overflow:'visible'},
+  h('defs',null,h('mask',{id:'dn-bite',maskUnits:'userSpaceOnUse',x:-2,y:-2,width:36,height:36},h('rect',{x:-2,y:-2,width:36,height:36,fill:'#fff'}),
+   ...BITE.map(([cx,cy,r],i)=>h(motion.circle,{key:i,cx,cy,fill:'#000',initial:false,animate:{r:bite?r:0},transition:{type:'spring',stiffness:500,damping:24,delay:bite?i*.04:0}})))),
+  h('g',{mask:'url(#dn-bite)'},
+   h('circle',{cx:16,cy:16.6,r:14.6,fill:'#e7b47c'}),
+   h('path',{d:'M16 2.6c7.4 0 13.4 5.3 13.4 12.2 0 1.6-1.3 2-2.1 1.1-.8-.9-1.9-.8-2.3.4-.5 1.5-2 1.6-2.6.3-.6-1.2-2-1.2-2.6 0-.7 1.4-2.4 1.4-3 0-.6-1.3-2.1-1.3-2.7.1-.6 1.3-2.2 1.2-2.6-.3-.4-1.3-1.7-1.4-2.4-.3-.7 1.1-2.1.8-2.1-.9C2.6 7.9 8.6 2.6 16 2.6z',fill:'#bbdfff'}),
+   h('path',{d:'M8 7.5c2-2 5-3 8-3',stroke:'#fff',strokeOpacity:.8,strokeWidth:1.6,fill:'none',strokeLinecap:'round'}),
+   ...SPR.map(([x,y,r,c],i)=>h('rect',{key:i,x:x-1.6,y:y-.6,width:3.2,height:1.2,rx:.6,fill:c,transform:`rotate(${r} ${x} ${y})`})),
+   h('ellipse',{cx:16,cy:15.4,rx:4.2,ry:3.4,fill:'#fff',stroke:'#d39a5e',strokeWidth:.8}),
+   h('circle',{cx:11.2,cy:22.6,r:1.1,fill:'#1f3a63'}),h('circle',{cx:20.8,cy:22.6,r:1.1,fill:'#1f3a63'}),
+   h('path',{d:bite?'M14.4 23.2q1.6 1.8 3.2 0':'M14.6 23.6q1.4 1.3 2.8 0',stroke:'#1f3a63',strokeWidth:.9,fill:bite?'#e8577a':'none',strokeLinecap:'round'}),
+   h('ellipse',{cx:9.2,cy:24.4,rx:1.5,ry:.9,fill:'#f4a7b6',opacity:.8}),h('ellipse',{cx:22.8,cy:24.4,rx:1.5,ry:.9,fill:'#f4a7b6',opacity:.8})));
+
+ // Glaze under whatever you hover: a band pours out from the middle, drips stretch down at slightly
+ // different moments, keep swaying like real icing, and the longest ones let a drop fall now and then.
+ const DL=[9,4,14,6,11,3,16,7,12,5];
+ function Drip({i,n,w}){
+  const x=useTransform(w,v=>(i+.5)*v/n),L=9+DL[(i*3)%DL.length]*1.25,long=L>20;
+  const d=`M-3.2 2C-3.2 ${L-6} -4.8 ${L-4} -4.8 ${L} A4.8 4.8 0 0 0 4.8 ${L}C4.8 ${L-4} 3.2 ${L-6} 3.2 2Z`;
+  return h(motion.g,{style:{x}},
+   h(motion.g,{style:{originY:0},initial:{scaleY:0},animate:{scaleY:1},transition:{type:'spring',stiffness:110,damping:13,delay:.05+(i%3)*.07+i*.02}},
+    h(motion.g,{style:{originY:0},animate:RMc.matches?{}:{scaleY:[1,1.18,1]},transition:{duration:2.4+(i%3)*.6,repeat:Infinity,ease:'easeInOut',delay:.6+i*.15}},
+     h('path',{d,fill:'#bbdfff'}),h('ellipse',{cx:-1.6,cy:L-1.5,rx:1.2,ry:1.8,fill:'#fff',opacity:.8}))),
+   long&&!RMc.matches?h(motion.circle,{r:2.6,cx:0,cy:L+7,fill:'#bbdfff',initial:{opacity:0},animate:{y:[0,0,26],opacity:[0,1,0],scale:[.4,1,.8]},transition:{duration:1.3,times:[0,.35,1],repeat:Infinity,repeatDelay:1.2+i*.35,ease:'easeIn',delay:1+i*.2}}):null);
+ }
+ function Glaze({fx,fy,fw,fh,rad,tw}){
+  const ins=Math.min(rad,30)*.8,n=Math.max(1,Math.min(9,Math.floor((tw-ins*2)/34)));
+  const x=useTransform(fx,v=>v+PAD+ins),y=useTransform([fy,fh],([a,b])=>a+b-PAD-2);
+  const w=useTransform(fw,v=>Math.max(0,v-PAD*2-ins*2));
+  return h(motion.svg,{className:'cur-glaze',style:{x,y,width:w,height:44},initial:{opacity:0},animate:{opacity:1},exit:{opacity:0,y:6,transition:{duration:.18}},transition:{duration:.15}},
+   h(motion.rect,{x:0,y:0,width:w,height:5,rx:2.5,fill:'#bbdfff',style:{originX:.5},initial:{scaleX:.3},animate:{scaleX:1},transition:{type:'spring',stiffness:260,damping:22}}),
+   h(motion.rect,{x:3,y:1,width:useTransform(w,v=>Math.max(0,v-6)),height:1.4,rx:.7,fill:'#fff',opacity:.85}),
+   ...Array.from({length:n},(_,k)=>h(Drip,{key:k,i:k,n,w})));
+ }
+
+ function Cursor(){
+  const x=useMotionValue(-99),y=useMotionValue(-99);
+  const fx=useSpring(-99,SPRING),fy=useSpring(-99,SPRING),fw=useSpring(40,SPRING),fh=useSpring(40,SPRING);
+  const bx=x,by=y;
+  const vx=useVelocity(x),lean=useSpring(useTransform(vx,[-1600,0,1600],[-28,0,28],{clamp:true}),{stiffness:260,damping:20});
+  const press=useSpring(1,{stiffness:700,damping:28});
+  const [tgt,setTgt]=useState(null),[on,setOn]=useState(false),[pops,setPops]=useState([]);
+  const cur=useRef(null),onTgt=useRef(false),pid=useRef(0),gid=useRef(0);
+  useEffect(()=>{
+   let px=-99,py=-99,raf=0;
+   const wrap=el=>{const r=el.getBoundingClientRect();fx.set(r.left-PAD);fy.set(r.top-PAD);fw.set(r.width+PAD*2);fh.set(r.height+PAD*2);
+};
+   const pick=el=>{
+    el=el&&el.closest?el.closest(SEL):null;
+    if(el!==cur.current){cur.current=el;onTgt.current=!!el&&!el.matches(TEXT);setTgt(el?{text:el.matches(TEXT),rad:Math.min(40,(parseFloat(getComputedStyle(el).borderTopLeftRadius)||10)+PAD),w:el.getBoundingClientRect().width+PAD*2,k:++gid.current}:null)}
+    if(el)wrap(el);
+    if(!el||!onTgt.current){fx.set(px-20);fy.set(py-20);fw.set(40);fh.set(40)}
+   };
+   const move=e=>{px=e.clientX;py=e.clientY;x.set(px);y.set(py);setOn(true);pick(e.target);magnet(px,py)};
+   const scroll=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(px>-99)pick(document.elementFromPoint(px,py))})};
+   const down=e=>{press.set(.82);
+    if(RMc.matches)return;
+    const id=++pid.current,n=7;
+    setPops(p=>[...p,{id,x:e.clientX,y:e.clientY,bits:Array.from({length:n},(_,i)=>{const a=(i/n)*Math.PI*2+Math.random()*.6,d=26+Math.random()*22;return{dx:Math.cos(a)*d,dy:Math.sin(a)*d+10,r:Math.random()*360,c:SPRINK[i%SPRINK.length]}})}]);
+    setTimeout(()=>setPops(p=>p.filter(q=>q.id!==id)),700)};
+   const up=()=>press.set(1),leave=e=>{if(!e.relatedTarget)setOn(false)};
+   addEventListener('pointermove',move,{passive:true});addEventListener('scroll',scroll,{passive:true});
+   addEventListener('pointerdown',down);addEventListener('pointerup',up);document.addEventListener('pointerout',leave);
+   document.documentElement.classList.add('cur-on');
+   return()=>{removeEventListener('pointermove',move);removeEventListener('scroll',scroll);removeEventListener('pointerdown',down);removeEventListener('pointerup',up);document.removeEventListener('pointerout',leave);document.documentElement.classList.remove('cur-on')};
+  },[]);
+  const ring=tgt&&!tgt.text;
+  return h('div',{className:'cur'+(on?' on':''),'aria-hidden':'true'},
+   h(AnimatePresence,null,ring?h(Glaze,{key:'g'+tgt.k,fx,fy,fw,fh,rad:tgt.rad,tw:tgt.w}):null),
+   pops.map(p=>h('div',{key:p.id,style:{position:'absolute',left:p.x,top:p.y}},
+    p.bits.map((b,i)=>h(motion.i,{key:i,className:'cur-sprinkle',style:{position:'absolute',background:b.c},
+     initial:{x:0,y:0,rotate:b.r,opacity:1,scale:.6},animate:{x:b.dx,y:b.dy,rotate:b.r+120,opacity:0,scale:1},transition:{duration:.6,ease:[.23,1,.32,1]}})))),
+   h(motion.div,{className:'cur-berry',style:{x:bx,y:by,rotate:lean,scale:press}},h(motion.div,{animate:{opacity:tgt&&tgt.text?0:1,scale:ring?1.25:1},transition:{type:'spring',stiffness:420,damping:20}},h(Donut,{bite:ring}))));
+ }
+ ReactDOM.createRoot(document.getElementById('cursor-root')).render(h(Cursor));
+}
+}
+</script>
+</body>
+</html>
